@@ -71,6 +71,8 @@ def pagina(arquivo: str, titulo: str, conteudo: str, ativo: str, info: dict, cor
         telefone=e(info["telefone"]),
         telefone_link=e(info["telefone_link"]),
         instagram=e(info["instagram"]),
+        whatsapp=e(info["whatsapp"]),
+        whatsapp_link=e(info["whatsapp_link"]),
         mapa=e(info["mapa"]),
     )
     (SAIDA / arquivo).write_text(final, encoding="utf-8")
@@ -212,7 +214,8 @@ def gerar_index(con, info, etapas):
   <h2 class="secao-titulo">Conheça a nossa casa</h2>
   <div class="galeria">{''.join(fotos)}</div>
   <div class="contato">
-    <a class="btn" href="{e(info['instagram'])}" target="_blank" rel="noopener">Instagram da pousada</a>
+    <a class="btn" href="{e(info['whatsapp_link'])}" target="_blank" rel="noopener">WhatsApp {e(info['whatsapp'])}</a>
+    <a class="btn btn-sec" href="{e(info['instagram'])}" target="_blank" rel="noopener">Instagram da pousada</a>
     <a class="btn btn-sec" href="{e(info['telefone_link'])}">Telefone {e(info['telefone'])}</a>
     <a class="btn btn-sec" href="{e(info['mapa'])}" target="_blank" rel="noopener">Ver no mapa</a>
   </div>

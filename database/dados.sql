@@ -13,6 +13,8 @@ INSERT INTO info (chave, valor) VALUES
 ('drive_pasta',   'https://drive.google.com/drive/folders/1QJ66r_lx3FDN3iMIMbajfcTKKsazQOv4'),
 ('telefone',      '(12) 3105-3627'),
 ('telefone_link', 'tel:+551231053627'),
+('whatsapp',      '(12) 99140-6609'),
+('whatsapp_link', 'https://wa.me/5512991406609'),
 ('instagram',     'https://www.instagram.com/pousada_jovimar/'),
 ('mapa',          'https://maps.app.goo.gl/qz9TF2USXjTPHpx56');
 
@@ -172,7 +174,7 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
   </li>
   <li>Peça o <strong>documento de todos os hóspedes</strong> para cópia – <strong>sempre</strong>, tendo ou não cadastro. É padrão da casa.</li>
   <li>Com as cópias feitas, faça a <strong>cobrança pendente da reserva</strong>.</li>
-  <li>Informe o horário do <strong>café da manhã (das 7h às 9h)</strong>, a senha do <strong>Wi-Fi</strong> e o número do <strong>WhatsApp</strong> da pousada.</li>
+  <li>Informe o horário do <strong>café da manhã (das 7h às 9h)</strong>, a senha do <strong>Wi-Fi</strong> e o número do <strong>WhatsApp</strong> da pousada: <strong>(12) 99140-6609</strong>.</li>
   <li>Mostre no <strong>mapa da pousada</strong> (em frente à recepção) onde fica o <strong>bloco do apartamento</strong>.</li>
   <li>Avise que, ao entrar no quarto, é preciso <strong>colocar a chave no interruptor</strong> para ligar a energia.</li>
   <li>Apresente o nosso <strong>restaurante</strong>: almoço, lanches, <strong>pizzas e drinks</strong>. (Só indicamos restaurantes de fora no <strong>domingo à noite</strong>, quando o nosso não funciona.)</li>
