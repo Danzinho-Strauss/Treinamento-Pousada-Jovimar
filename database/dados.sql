@@ -13,7 +13,7 @@ INSERT INTO info (chave, valor) VALUES
 ('drive_pasta',   'https://drive.google.com/drive/folders/1QJ66r_lx3FDN3iMIMbajfcTKKsazQOv4'),
 ('telefone',      '(12) 3105-3627'),
 ('telefone_link', 'tel:+551231053627'),
-('instagram',     'https://www.instagram.com/pousadajovimar/'),
+('instagram',     'https://www.instagram.com/pousada_jovimar/'),
 ('mapa',          'https://maps.app.goo.gl/qz9TF2USXjTPHpx56');
 
 -- -------------------------------------------------------------
