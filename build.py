@@ -72,17 +72,43 @@ def pagina(arquivo: str, titulo: str, conteudo: str, ativo: str, info: dict, cor
     (SAIDA / arquivo).write_text(final, encoding="utf-8")
 
 
-def pocoto(fala: str, classe: str = "") -> str:
+def pocoto(fala: str, pose: str = "chapeu", classe: str = "") -> str:
+    """pose: chapeu | acenando | pensando  (arquivos static/img/pocoto-<pose>.png)"""
     return f"""
 <div class="pocoto {classe}">
-  <img src="static/img/pocoto.svg" alt="Pocoto, o mascote" class="pocoto-img">
+  <img src="static/img/pocoto-{pose}.png" alt="Pocotó, o mascote da Jovimar" class="pocoto-img">
   <div class="balao">{fala}</div>
 </div>"""
 
 
-def midia_html(m: sqlite3.Row, drive_pasta: str) -> str:
+def duracao_txt(seg) -> str:
+    return f"{seg // 60}min{seg % 60:02d}s" if seg and seg >= 60 else (f"{seg}s" if seg else "")
+
+
+def midia_html(m: sqlite3.Row, drive_pasta: str, num: int = 0) -> str:
     icone = "🎬" if m["tipo"] == "video" else "📄"
     desc = f'<p>{e(m["descricao"])}</p>' if m["descricao"] else ""
+    if m["arquivo"] and m["tipo"] == "video":
+        arq = e(m["arquivo"])
+        nome = Path(m["arquivo"]).stem
+        capa = f"static/videos/capas/{nome}.jpg"
+        poster = f' poster="{capa}"' if (STATIC / "videos" / "capas" / f"{nome}.jpg").exists() else ""
+        rotulo = f'<span class="video-num">{num}</span>' if num else ""
+        dur = f'<span class="video-dur">⏱ {duracao_txt(m["duracao"])}</span>' if m["duracao"] else ""
+        return f"""
+<div class="midia midia-video" data-video="{e(nome)}">
+  <div class="midia-cab">{rotulo}<div><h4>{e(m['titulo'])}</h4>{desc}</div>{dur}<span class="visto">✓ Assistido</span></div>
+  <video controls preload="none" playsinline{poster}><source src="static/{arq}" type="video/mp4"></video>
+</div>"""
+    if m["arquivo"]:
+        return f"""
+<div class="midia midia-vazia">
+  <div class="midia-icone">{icone}</div>
+  <div>
+    <h4>{e(m['titulo'])}</h4>{desc}
+    <a class="btn" href="static/{e(m['arquivo'])}" download>⬇ Baixar documento</a>
+  </div>
+</div>"""
     if m["drive_id"]:
         did = e(m["drive_id"])
         extra = ""
@@ -172,14 +198,14 @@ def gerar_index(con, info, etapas):
     <p class="saudacao" id="saudacao" hidden></p>
   </div>
   <div class="hero-pocoto">
-    <img src="static/img/pocoto.svg" alt="Pocoto, o mascote da Pousada Jovimar">
-    <div class="balao" id="balao-inicio">Ôôô! Eu sou o <strong>Pocoto</strong> e vou te acompanhar em todo o treinamento! 🤠</div>
+    <img src="static/img/pocoto-acenando.png" alt="Pocotó, o mascote da Pousada Jovimar">
+    <div class="balao" id="balao-inicio">Ôôô! Eu sou o <strong>Pocotó</strong> e vou te acompanhar em todo o treinamento! 🤠</div>
   </div>
 </section>
 
 <section class="progresso-box">
   <div class="progresso-topo"><strong>Seu progresso</strong><span id="progresso-texto">0 de {len(etapas)} etapas</span></div>
-  <div class="barra"><div class="barra-fill" id="barra-fill"></div><img src="static/img/pocoto.svg" class="barra-pocoto" id="barra-pocoto" alt=""></div>
+  <div class="barra"><div class="barra-fill" id="barra-fill"></div><img src="static/img/pocoto-acenando.png" class="barra-pocoto" id="barra-pocoto" alt=""></div>
 </section>
 
 <section>
@@ -204,16 +230,25 @@ def gerar_etapas(con, info, etapas):
         midias = con.execute("SELECT * FROM midias WHERE etapa_id=? ORDER BY ordem", (et["id"],)).fetchall()
         bloco_midias = ""
         if midias:
-            titulo = "Vídeo-aulas" if all(m["tipo"] == "video" for m in midias) else "Materiais"
-            bloco_midias = (f'<h3 class="secao-titulo">{titulo}</h3><div class="midias">'
-                            + "".join(midia_html(m, info["drive_pasta"]) for m in midias) + "</div>")
+            videos = [m for m in midias if m["tipo"] == "video"]
+            titulo = "Vídeo-aulas" if len(videos) > 1 else ("Vídeo" if videos else "Materiais")
+            contador = (f'<p class="videos-contador" data-total="{len(videos)}">🎬 <span>0</span> de {len(videos)} vídeos assistidos</p>'
+                        if len(videos) > 1 else "")
+            n = 0
+            itens = []
+            for m in midias:
+                if m["tipo"] == "video":
+                    n += 1
+                itens.append(midia_html(m, info["drive_pasta"], n if m["tipo"] == "video" and len(videos) > 1 else 0))
+            bloco_midias = (f'<h3 class="secao-titulo">{titulo}</h3>{contador}<div class="midias">'
+                            + "".join(itens) + "</div>")
 
         perg = con.execute("SELECT * FROM perguntas WHERE etapa_id=? ORDER BY ordem LIMIT 1", (et["id"],)).fetchone()
         checagem = ""
         if perg:
             checagem = f"""
 <section class="checagem" id="checagem">
-  <h3>🐴 Checagem do Pocoto</h3>
+  <div class="checagem-topo"><img src="static/img/pocoto-pensando.png" alt=""><h3>Checagem do Pocotó</h3></div>
   <p>Responda certinho para concluir a etapa:</p>
   <div class="quiz-q" data-pergunta='{e(json.dumps(pergunta_json(perg), ensure_ascii=False))}'></div>
 </section>"""
@@ -265,7 +300,7 @@ def gerar_mensagens(con, info):
     conteudo = f"""
 <p class="sobretitulo">Copia e cola</p>
 <h1>💬 Mensagens prontas</h1>
-{pocoto('Preenche os nomes aqui embaixo que eu coloco nas mensagens pra você! Depois é só trocar o que estiver em <mark class="campo">[colchetes]</mark> e copiar. ✨')}
+{pocoto(pose='acenando', fala='Preenche os nomes aqui embaixo que eu coloco nas mensagens pra você! Depois é só trocar o que estiver em <mark class="campo">[colchetes]</mark> e copiar. ✨')}
 <div class="msg-campos">
   <label>Nome do hóspede <input type="text" id="var-nome" placeholder="ex.: Maria"></label>
   <label>Seu nome <input type="text" id="var-atendente" placeholder="ex.: Ana"></label>
@@ -284,11 +319,11 @@ def gerar_avaliacao(con, info, etapas):
   <p class="sobretitulo">Etapa final</p>
   <h1>🏆 Avaliação final</h1>
   <div id="av-bloqueada" hidden>
-    {pocoto('Calma, apressadinho(a)! 😄 Termine todas as etapas primeiro e depois volta aqui pra prova final!')}
+    {pocoto(pose='pensando', fala='Calma, apressadinho(a)! 😄 Termine todas as etapas primeiro e depois volta aqui pra prova final!')}
     <p class="centro"><a class="btn" href="index.html">Ver minhas etapas</a></p>
   </div>
   <div id="av-intro" hidden>
-    {pocoto('Chegou a hora! São <strong>10 questões</strong> sobre tudo o que você aprendeu. Acertando <strong>7 ou mais</strong>, você está aprovado(a)! Boa sorte! 🍀')}
+    {pocoto(pose='acenando', fala='Chegou a hora! São <strong>10 questões</strong> sobre tudo o que você aprendeu. Acertando <strong>7 ou mais</strong>, você está aprovado(a)! Boa sorte! 🍀')}
     <p class="centro"><button class="btn btn-grande" id="av-comecar">Começar avaliação</button></p>
   </div>
   <div id="av-quiz" hidden>

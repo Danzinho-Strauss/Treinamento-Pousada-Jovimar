@@ -3,10 +3,10 @@
    Paleta verde (troque aqui para ajustar às cores oficiais)
    ========================================================= */
 :root {
-  --verde: #1f7a3a;
-  --verde-esc: #0f4d24;
-  --verde-med: #2e9a50;
-  --verde-claro: #e6f4ea;
+  --verde: #2f7a34;        /* verde do logo Jovimar */
+  --verde-esc: #1c5a24;
+  --verde-med: #4f8c3a;
+  --verde-claro: #e8f3e3;
   --verde-limao: #8cc63f;
   --madeira: #8a5a2b;
   --dourado: #f2c14e;
@@ -48,7 +48,7 @@ img { max-width: 100%; }
 }
 .topo-dentro { max-width: 1080px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .logo { text-decoration: none; display: flex; align-items: center; }
-.logo-img { height: 48px; }
+.logo-img { height: 58px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
 .logo-texto { font-family: "Rye", serif; color: #fff; font-size: 1.6rem; line-height: 1; display: flex; flex-direction: column; }
 .logo-texto small { font-family: "Nunito", sans-serif; font-weight: 700; font-size: .7rem; letter-spacing: .35em; text-transform: uppercase; color: var(--verde-limao); }
 .menu { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -71,7 +71,7 @@ img { max-width: 100%; }
 
 /* ---------------- Pocoto ---------------- */
 .pocoto { display: flex; align-items: flex-end; gap: 14px; margin: 18px 0 26px; }
-.pocoto-img { width: 96px; flex-shrink: 0; animation: balanca 3s ease-in-out infinite; transform-origin: bottom center; }
+.pocoto-img { height: 130px; width: auto; flex-shrink: 0; animation: balanca 3s ease-in-out infinite; transform-origin: bottom center; }
 .balao {
   position: relative; background: #fff; border: 3px solid var(--verde-limao); border-radius: 20px;
   padding: 14px 18px; font-weight: 600; box-shadow: var(--sombra); max-width: 560px;
@@ -86,13 +86,13 @@ img { max-width: 100%; }
 /* ---------------- hero ---------------- */
 .hero {
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center;
-  background: radial-gradient(circle at 85% 30%, #d8efd9 0, transparent 55%), linear-gradient(135deg, #fff, var(--verde-claro));
+  background: linear-gradient(100deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.92) 45%, rgba(232,243,227,.55) 100%), url('../fotos/vista-aerea.jpg') center/cover;
   border-radius: 28px; padding: 36px; box-shadow: var(--sombra); position: relative; overflow: hidden;
 }
 .hero::after { content: ""; position: absolute; inset: auto -40px -60px auto; width: 220px; height: 220px; border-radius: 50%; background: var(--verde-limao); opacity: .15; }
 .hero h1 span { color: var(--verde); }
 .hero-pocoto { text-align: center; position: relative; z-index: 1; }
-.hero-pocoto img { width: min(220px, 60%); animation: pulo 2.4s ease-in-out infinite; }
+.hero-pocoto img { height: 260px; max-width: 90%; object-fit: contain; animation: pulo 2.4s ease-in-out infinite; }
 .hero-pocoto .balao { margin: 10px auto 0; }
 .nome-form label { font-weight: 800; display: block; margin: 14px 0 6px; }
 .linha { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -108,7 +108,7 @@ input[type=text]:focus { outline: none; border-color: var(--verde); }
 .barra { position: relative; height: 16px; background: var(--verde-claro); border-radius: 999px; }
 .barra.pequena { height: 10px; flex: 1; }
 .barra-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--verde-limao), var(--verde)); transition: width .8s cubic-bezier(.2,.9,.3,1.2); }
-.barra-pocoto { position: absolute; top: -26px; width: 44px; left: 0; transform: translateX(-50%); transition: left .8s cubic-bezier(.2,.9,.3,1.2); }
+.barra-pocoto { position: absolute; top: -40px; height: 54px; left: 0; transform: translateX(-50%); transition: left .8s cubic-bezier(.2,.9,.3,1.2); }
 
 /* ---------------- etapas ---------------- */
 .etapas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
@@ -247,7 +247,7 @@ input[type=text]:focus { outline: none; border-color: var(--verde); }
 .av-topo { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-weight: 800; }
 .resultado { text-align: center; background: #fff; border-radius: 28px; padding: 36px 24px; box-shadow: var(--sombra); }
 .resultado .nota { font-size: 3.4rem; font-weight: 800; color: var(--verde); line-height: 1; }
-.resultado img { width: 160px; animation: pulo 1.2s ease-in-out infinite; }
+.resultado img { height: 200px; animation: pulo 1.2s ease-in-out infinite; }
 .certificado {
   margin: 24px auto 0; max-width: 640px; padding: 30px; border-radius: 20px; background: linear-gradient(135deg, #fff, var(--verde-claro));
   border: 6px double var(--verde); position: relative;
@@ -260,14 +260,34 @@ input[type=text]:focus { outline: none; border-color: var(--verde); }
 .rodape { background: var(--verde-esc); color: #d9eedd; text-align: center; padding: 30px 20px; }
 .rodape a { color: var(--verde-limao); }
 .rodape p { margin: 4px 0; }
-.rodape-pocoto { width: 60px; }
+.rodape-pocoto { height: 80px; }
 
 /* ---------------- responsivo ---------------- */
+/* vídeos */
+.videos-contador { font-weight: 800; color: var(--verde); margin: -6px 0 14px; }
+.midia-video video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 16/9; display: block; }
+.midia-cab { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.midia-cab > div { flex: 1; min-width: 200px; }
+.midia-cab p { margin: 2px 0 0; color: var(--cinza); font-size: .92rem; }
+.video-num { width: 38px; height: 38px; border-radius: 50%; background: var(--verde); color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.video-dur { font-size: .82rem; font-weight: 700; color: var(--cinza); background: var(--fundo); padding: 3px 10px; border-radius: 999px; }
+.visto { display: none; font-size: .8rem; font-weight: 800; background: var(--verde); color: #fff; padding: 3px 10px; border-radius: 999px; }
+.midia-video.assistido { box-shadow: 0 0 0 3px var(--verde-limao), var(--sombra); }
+.midia-video.assistido .visto { display: inline-block; }
+.midia-video.assistido .video-num { background: var(--verde-limao); color: var(--verde-esc); }
+.checagem-topo { display: flex; align-items: center; gap: 10px; }
+.checagem-topo img { height: 70px; }
+.caminhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.caminhos div { background: var(--verde-claro); border-radius: 12px; padding: 12px 14px; }
+.caminhos strong:first-child { display: block; color: var(--verde-esc); margin-bottom: 4px; }
+.passos-alerta li::before { background: var(--erro); }
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; padding: 24px; }
   .hero-pocoto { order: -1; }
   .conteudo { padding: 18px; }
-  .pocoto-img { width: 70px; }
+  .pocoto-img { height: 96px; }
+  .hero-pocoto img { height: 190px; }
   .regra { flex-direction: column; }
   .msgs-grid { grid-template-columns: 1fr; }
   .topo-dentro { justify-content: center; }

@@ -108,7 +108,7 @@
 
     $("#reiniciar").addEventListener("click", () => {
       if (confirm("Apagar seu progresso e recomeçar o treinamento?")) {
-        localStorage.removeItem(CHAVE); location.reload();
+        localStorage.removeItem(CHAVE); localStorage.removeItem(CHAVE + "_videos"); location.reload();
       }
     });
   }
@@ -158,6 +158,31 @@
       $(".pocoto-img").style.animation = "pulo .6s ease-in-out 3";
       confete(1200);
     });
+
+    // Vídeos assistidos (conta quando chega a 90% do vídeo)
+    const vistos = new Set(JSON.parse(localStorage.getItem(CHAVE + "_videos") || "[]"));
+    const cont = $(".videos-contador span");
+    function marcarVideos() {
+      let n = 0;
+      $$(".midia-video").forEach((m) => {
+        const ok = vistos.has(m.dataset.video);
+        m.classList.toggle("assistido", ok);
+        if (ok) n++;
+      });
+      if (cont) cont.textContent = n;
+    }
+    $$(".midia-video").forEach((m) => {
+      const v = $("video", m);
+      v.addEventListener("play", () => $$("video").forEach((o) => o !== v && o.pause()));
+      v.addEventListener("timeupdate", () => {
+        if (v.duration && v.currentTime / v.duration > 0.9 && !vistos.has(m.dataset.video)) {
+          vistos.add(m.dataset.video);
+          localStorage.setItem(CHAVE + "_videos", JSON.stringify([...vistos]));
+          marcarVideos();
+        }
+      });
+    });
+    marcarVideos();
 
     // Uniforme do dia (etapa de apresentação pessoal)
     const uh = $("#uniforme-hoje");
@@ -253,10 +278,10 @@
       r.hidden = false;
       r.innerHTML = aprovado ? `
         <div class="resultado">
-          <img src="static/img/pocoto.svg" alt="Pocoto comemorando">
+          <img src="static/img/pocoto-acenando.png" alt="Pocotó comemorando">
           <div class="nota">${acertos}/10</div>
           <h2>Parabéns, ${esc(primeiroNome() || nome)}! 🎉</h2>
-          <p>Você concluiu o treinamento da recepção. O Pocoto e toda a equipe agradecem a sua dedicação! 💚🤠</p>
+          <p>Você concluiu o treinamento da recepção. O Pocotó e toda a equipe agradecem a sua dedicação! 💚🤠</p>
           <div class="certificado">
             <h2>Seja bem-vindo(a)!</h2>
             <p>A <strong>Pousada Jovimar</strong> certifica que</p>
@@ -269,10 +294,10 @@
           <a class="btn btn-sec" href="index.html">Voltar ao início</a></p>
         </div>` : `
         <div class="resultado">
-          <img src="static/img/pocoto.svg" alt="Pocoto">
+          <img src="static/img/pocoto-pensando.png" alt="Pocotó">
           <div class="nota">${acertos}/10</div>
           <h2>Quase lá, ${esc(primeiroNome() || nome)}!</h2>
-          <p>Você precisa de <strong>7 acertos</strong> para concluir. Revise as etapas e tente de novo – o Pocoto confia em você! 🐴💪</p>
+          <p>Você precisa de <strong>7 acertos</strong> para concluir. Revise as etapas e tente de novo – o Pocotó confia em você! 🐴💪</p>
           <p><button class="btn" onclick="location.reload()">Tentar novamente</button>
           <a class="btn btn-sec" href="index.html">Revisar etapas</a></p>
         </div>`;

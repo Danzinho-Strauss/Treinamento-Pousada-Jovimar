@@ -17,13 +17,14 @@ CREATE TABLE etapas (
     icone         TEXT    NOT NULL,          -- emoji do card
     titulo        TEXT    NOT NULL,
     resumo        TEXT    NOT NULL,          -- frase curta do card na página inicial
-    fala_pocoto   TEXT    NOT NULL,          -- o que o Pocoto diz ao abrir a etapa
+    fala_pocoto   TEXT    NOT NULL,          -- o que o Pocotó diz ao abrir a etapa
     conteudo_html TEXT    NOT NULL           -- conteúdo principal (HTML)
 );
 
--- Vídeos e documentos do Google Drive ligados a cada etapa
--- drive_id = o código do link do arquivo:
---   https://drive.google.com/file/d/<<ESTE CÓDIGO>>/view
+-- Vídeos e documentos ligados a cada etapa. Use UM dos dois:
+--   arquivo  = arquivo dentro de static/ (ex.: videos/walk-in.mp4)
+--   drive_id = código do link do Google Drive:
+--              https://drive.google.com/file/d/<<ESTE CÓDIGO>>/view
 CREATE TABLE midias (
     id        INTEGER PRIMARY KEY,
     etapa_id  INTEGER NOT NULL REFERENCES etapas(id),
@@ -31,6 +32,8 @@ CREATE TABLE midias (
     tipo      TEXT    NOT NULL CHECK (tipo IN ('video', 'documento')),
     titulo    TEXT    NOT NULL,
     descricao TEXT,
+    arquivo   TEXT,                           -- caminho dentro de static/
+    duracao   INTEGER,                        -- duração do vídeo em segundos
     drive_id  TEXT                            -- deixe NULL até ter o código
 );
 
