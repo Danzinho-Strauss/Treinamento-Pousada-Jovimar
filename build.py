@@ -287,7 +287,7 @@ def gerar_mensagens(con, info):
         if m["categoria"] not in cats:
             cats.append(m["categoria"])
         cards.append(f"""
-<div class="msg-card{' msg-principal' if m['ordem'] == 1 else ''}" data-cat="{e(m['categoria'])}" data-busca="{e((m['titulo'] + ' ' + m['quando'] + ' ' + m['texto']).lower())}">
+<div class="msg-card{' msg-principal' if m['principal'] else ''}" data-cat="{e(m['categoria'])}" data-busca="{e((m['titulo'] + ' ' + m['quando'] + ' ' + m['texto']).lower())}">
   <div class="msg-topo">
     <div><h3>{e(m['titulo'])}</h3><small>{e(m['quando'])}</small></div>
     <span class="msg-cat">{e(m['categoria'])}</span>

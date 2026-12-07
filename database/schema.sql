@@ -51,7 +51,8 @@ CREATE TABLE mensagens (
     categoria TEXT    NOT NULL,
     titulo    TEXT    NOT NULL,
     quando    TEXT    NOT NULL,               -- quando usar a mensagem
-    texto     TEXT    NOT NULL                -- *negrito* no padrão do WhatsApp
+    texto     TEXT    NOT NULL,               -- *negrito* no padrão do WhatsApp
+    principal INTEGER NOT NULL DEFAULT 0      -- 1 = aparece em destaque no topo
 );
 
 -- Perguntas: etapa_id preenchido = pergunta de checagem da etapa

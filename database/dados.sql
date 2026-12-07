@@ -329,12 +329,19 @@ INSERT INTO midias (etapa_id, ordem, tipo, titulo, descricao, arquivo, duracao, 
 INSERT INTO mensagens (ordem, categoria, titulo, quando, texto) VALUES
 
 -- ===== INÍCIO DO ATENDIMENTO =====
-(1, 'Início do atendimento', 'Saudação inicial', 'Primeira mensagem de todo atendimento. Bom dia, boa tarde ou boa noite mudam sozinhos conforme o horário.',
+(1, 'Início e encerramento', 'Saudação inicial', 'Primeira mensagem de todo atendimento. Bom dia, boa tarde ou boa noite mudam sozinhos conforme o horário.',
 '{saudacao}, tudo bem?
 
 Sou {atendente}, da *Pousada Jovimar*, e darei continuidade ao seu atendimento. Será um prazer ajudá-lo(a)! 🤠✨'),
 
-(2, 'Início do atendimento', 'Dados para o orçamento', 'Logo depois da saudação, para coletar os dados e montar o orçamento.',
+(2, 'Início e encerramento', 'Encerramento', 'Última mensagem do atendimento, para fechar a conversa.',
+'Fico à disposição para esclarecer qualquer dúvida e auxiliar em sua reserva. 🤠🙏
+
+Qualquer dúvida, estamos à disposição. 🤠
+
+*Sinta-se bem, sinta-se em paz.*'),
+
+(3, 'Início e encerramento', 'Dados para o orçamento', 'Logo depois da saudação, para coletar os dados e montar o orçamento.',
 'Para preparar um *orçamento personalizado*, preciso confirmar algumas informações: 🤠
 
 👤 *Nome completo* de quem está solicitando
@@ -346,17 +353,17 @@ Sou {atendente}, da *Pousada Jovimar*, e darei continuidade ao seu atendimento. 
 
 Com essas informações, preparo uma *proposta especial* com a melhor opção de hospedagem para vocês!'),
 
-(3, 'Início do atendimento', 'Aviso: mensagens editadas', 'Enviar em outra mensagem, logo depois da saudação.',
+(4, 'Início e encerramento', 'Aviso: mensagens editadas', 'Enviar em outra mensagem, logo depois da saudação.',
 'Uma informação importante antes de começarmos:
 
 Nossa plataforma de atendimento *não recebe mensagens editadas* no WhatsApp. Se você editar alguma mensagem, pedimos a gentileza de *reenviá-la já corrigida*.'),
 
-(4, 'Início do atendimento', 'Desculpas pela demora', 'Quando o cliente está esperando ou reclama da demora.',
+(5, 'Início e encerramento', 'Desculpas pela demora', 'Quando o cliente está esperando ou reclama da demora.',
 'Pedimos desculpas pela demora! As mensagens acabaram se acumulando e estamos fazendo o possível para atender a todos da melhor forma.
 
 Peço, por gentileza, *só um minutinho* que já retorno com a sua resposta. 🤠🙏'),
 
-(5, 'Início do atendimento', 'Retorno no dia seguinte', 'Quando a mensagem chegou depois do expediente e só foi respondida no outro dia.',
+(6, 'Início e encerramento', 'Retorno no dia seguinte', 'Quando a mensagem chegou depois do expediente e só foi respondida no outro dia.',
 'Peço desculpas pela demora no retorno. Nosso setor de reservas encerra o expediente às *18h* e, por isso, só conseguimos responder agora.
 
 Fico à disposição para esclarecer qualquer dúvida e ajudar com a sua reserva. 🤠🙏
@@ -364,20 +371,18 @@ Fico à disposição para esclarecer qualquer dúvida e ajudar com a sua reserva
 *Sinta-se bem, sinta-se em paz.*
 Equipe Jovimar'),
 
-(6, 'Início do atendimento', 'Cotação sem data', 'Quando pedem preço sem informar as datas.',
+(7, 'Início e encerramento', 'Cotação sem data', 'Quando pedem preço sem informar as datas.',
 '{saudacao}, {nome}! Tudo bem?
 
 Para enviarmos um orçamento, precisamos das *datas de entrada e saída*, pois nossos *preços variam de acordo com a data*.
 
-Como referência: nos *fins de semana*, a tarifa costuma ser de *R$ 200,00 por pessoa, por dia*, em acomodação dupla (dependendo da data, pode haver promoções – consulte-nos). De *domingo a quinta-feira*, temos uma tabela promocional de *R$ 125,00 por pessoa, por dia*.
+Assim que nos informar as datas, preparamos o seu orçamento com a melhor condição disponível. 🤠'),
 
-Nos períodos de *férias*, os preços são diferenciados.'),
-
-(7, 'Início do atendimento', 'Resposta no Instagram (direta)', 'Para levar o cliente do Instagram para o WhatsApp.',
+(8, 'Início e encerramento', 'Resposta no Instagram (direta)', 'Para levar o cliente do Instagram para o WhatsApp.',
 'Ficaremos felizes em receber você na Pousada! Pode nos chamar no *WhatsApp*? Por lá conseguimos apresentar melhor a estrutura da Pousada Jovimar e preparar o seu orçamento. É só clicar no link e nos chamar:
 https://wa.me/5512991406609'),
 
-(8, 'Início do atendimento', 'Resposta no Instagram (comentário)', 'Quando a pessoa comentou em uma publicação.',
+(9, 'Início e encerramento', 'Resposta no Instagram (comentário)', 'Quando a pessoa comentou em uma publicação.',
 'Olá, tudo bem? 🤠
 
 Vimos que você comentou em nossa publicação! 🤗
@@ -390,7 +395,7 @@ https://wa.me/5512991406609
 *Setor de Reservas – Pousada Jovimar*'),
 
 -- ===== ORÇAMENTO E RESERVA =====
-(9, 'Orçamento e reserva', 'Categorias de apartamento', 'Para apresentar as opções de quarto.',
+(10, 'Orçamento e reserva', 'Categorias de apartamento', 'Para apresentar as opções de quarto.',
 'Atualmente trabalhamos com *três categorias* de apartamento, todas completas, com *ar-condicionado, frigobar e cama box*, para garantir mais conforto durante a sua estadia.
 
 Conheça as opções:
@@ -405,15 +410,15 @@ Fornecemos *roupas de cama, cobertores (edredons) e toalhas de banho*.
 
 Qual dessas categorias mais lhe interessa? Assim preparamos e enviamos o orçamento de acordo com a sua preferência.'),
 
-(10, 'Orçamento e reserva', 'Lançamento da oferta', 'Depois de receber os dados do cliente.',
+(11, 'Orçamento e reserva', 'Lançamento da oferta', 'Depois de receber os dados do cliente.',
 'Perfeito! Muito obrigado pelas informações.
 Vamos preparar a *melhor oferta* da nossa pousada para o(a) senhor(a). 🤠🙏🏼
 Você está muito perto de viver uma *experiência incrível* com a gente! 🎇✨'),
 
-(11, 'Orçamento e reserva', 'Validade do orçamento', 'Enviar logo depois do link do orçamento.',
+(12, 'Orçamento e reserva', 'Validade do orçamento', 'Enviar logo depois do link do orçamento.',
 'O link acima, com o orçamento, é *válido por até 2 horas*, pois nossas *tarifas são dinâmicas*. Após esse prazo, será necessário gerar uma nova cotação.'),
 
-(12, 'Orçamento e reserva', 'Orçamento não é reserva', 'Enviar depois da cotação, explicando como confirmar.',
+(13, 'Orçamento e reserva', 'Orçamento não é reserva', 'Enviar depois da cotação, explicando como confirmar.',
 '⚠️ *Importante:* este é um *orçamento*, e não a confirmação da reserva.
 
 Para confirmar a reserva, é necessário:
@@ -449,7 +454,7 @@ Para acrescentar outras refeições (almoço ou jantar), elas precisam estar no 
 
 Se tiver qualquer dúvida, é só avisar que *ligamos para você* para um atendimento ainda melhor.'),
 
-(13, 'Orçamento e reserva', 'Orçamento manual (modelo)', 'Quando o orçamento é montado à mão, fora do Foco.',
+(14, 'Orçamento e reserva', 'Orçamento manual (modelo)', 'Quando o orçamento é montado à mão, fora do Foco.',
 'Ficamos muito felizes que você tenha incluído a *Pousada Jovimar* na sua cotação!
 
 Segue o orçamento. Caso deseje concluir a reserva, é só nos avisar. Será um prazer receber vocês!
@@ -476,7 +481,7 @@ Ficamos à disposição para esclarecer qualquer dúvida e dar continuidade à s
 *Sinta-se bem, sinta-se em paz.* 🙏
 {atendente} e Equipe Jovimar'),
 
-(14, 'Orçamento e reserva', 'Link do cartão (Foco)', 'Depois de enviar o link para cadastro do cartão.',
+(15, 'Orçamento e reserva', 'Link do cartão (Foco)', 'Depois de enviar o link para cadastro do cartão.',
 'O link acima é para que o(a) senhor(a) *cadastre os dados do cartão*. Assim que finalizar o cadastro, por favor, *avise o atendente* para que possamos efetuar o pagamento manualmente em nossa plataforma.
 
 Pedimos também que informe se deseja pagar *50% do valor* ou o *total parcelado* – e em quantas vezes prefere parcelar.
@@ -485,7 +490,7 @@ A mensagem exibida após o cadastro confirma que os dados foram registrados com 
 
 Ficamos no aguardo e, em caso de dúvidas, estamos à disposição.'),
 
-(15, 'Orçamento e reserva', 'Pedido de desconto', 'Quando o cliente pede um valor menor.',
+(16, 'Orçamento e reserva', 'Pedido de desconto', 'Quando o cliente pede um valor menor.',
 'Sr(a). {nome},
 
 Agradecemos o seu interesse e entendemos o pedido.
@@ -496,7 +501,7 @@ Posso verificar com o nosso setor a possibilidade de aplicar esse desconto sobre
 
 Agradecemos desde já a compreensão e a confiança.'),
 
-(16, 'Orçamento e reserva', 'Sem vagas disponíveis', 'Quando não há apartamento para a data pedida.',
+(17, 'Orçamento e reserva', 'Sem vagas disponíveis', 'Quando não há apartamento para a data pedida.',
 '{saudacao}, {nome}!
 
 Ficamos felizes que tenha pensado na *Pousada Jovimar* para a sua estadia em Aparecida-SP. Obrigado por nos incluir na sua cotação.
@@ -505,7 +510,7 @@ Infelizmente, *não temos apartamentos disponíveis* para a data solicitada. Exi
 
 Como alternativa, indicamos nossa parceira *Pousada Ribeirinha*: [telefone].'),
 
-(17, 'Orçamento e reserva', 'Indicações de pousadas', 'Quando estamos lotados e o cliente pede indicação.',
+(18, 'Orçamento e reserva', 'Indicações de pousadas', 'Quando estamos lotados e o cliente pede indicação.',
 'Seguem algumas pousadas que indicamos:
 
 • *Pousada G&F:* (12) 99736-2995
@@ -513,12 +518,12 @@ Como alternativa, indicamos nossa parceira *Pousada Ribeirinha*: [telefone].'),
 • *Pousada Ribeirinha:* [telefone]
 • *Pousada Barbosa:* (12) 99190-2484 / (12) 3108-2007'),
 
-(18, 'Orçamento e reserva', 'Cliente vai pensar', 'Encerramento quando a pessoa diz que vai pensar. Ajuste a saudação ao horário e ao dia.',
+(19, 'Orçamento e reserva', 'Cliente vai pensar', 'Encerramento quando a pessoa diz que vai pensar. Ajuste a saudação ao horário e ao dia.',
 'Tudo bem, {nome}! Vamos aguardar o seu contato. Se tiver qualquer outra dúvida, fique à vontade para perguntar. Esperamos ver você em breve!
 
 Tenha {despedida} e [uma abençoada semana / um abençoado fim de semana]!'),
 
-(19, 'Orçamento e reserva', 'Cotação sem resposta', 'Retomar contato com quem pediu cotação e não respondeu mais.',
+(20, 'Orçamento e reserva', 'Cotação sem resposta', 'Retomar contato com quem pediu cotação e não respondeu mais.',
 '{saudacao}, {nome}! Tudo bem?
 
 Sou {atendente}, do setor de reservas da *Pousada Jovimar*. Vimos que você fez uma cotação conosco recentemente.
@@ -534,10 +539,10 @@ Também temos vídeos que mostram os passeios da cidade:
 
 Gostaria de recebê-los ou de continuar a sua cotação? É só me chamar por aqui! 🤠'),
 
-(20, 'Orçamento e reserva', 'Aguardando disponibilidade', 'Quando o cliente ainda não tem data.',
+(21, 'Orçamento e reserva', 'Aguardando disponibilidade', 'Quando o cliente ainda não tem data.',
 '{saudacao}, {nome}! Tudo bem? Quando tiver uma data em mente para se hospedar, é só nos informar que enviaremos uma cotação. Obrigado e tenha uma ótima semana! 🙏🏻🤠'),
 
-(21, 'Orçamento e reserva', 'Cliente fechou em outro hotel', 'Despedida cordial, deixando a porta aberta.',
+(22, 'Orçamento e reserva', 'Cliente fechou em outro hotel', 'Despedida cordial, deixando a porta aberta.',
 'Olá, {nome}, tudo bem?
 
 Me chamo {atendente} e faço parte da equipe de atendimento e da organização de grupos da *Pousada Jovimar*. 🤠🙏🏼
@@ -552,12 +557,12 @@ Um ótimo fim de semana! 🤠
 Atenciosamente,
 {atendente} e Equipe Jovimar'),
 
-(22, 'Orçamento e reserva', 'Reserva cancelada pelo Booking', 'Quando o cliente cancela pelo Booking.',
+(23, 'Orçamento e reserva', 'Reserva cancelada pelo Booking', 'Quando o cliente cancela pelo Booking.',
 'Olá, {nome}! Vimos que você cancelou recentemente a sua reserva pelo *Booking*. Está tudo bem? Precisa de alguma ajuda? Estamos à disposição!
 
 Um abraço e tenha {despedida}!'),
 
-(23, 'Orçamento e reserva', 'Promoção (antigos clientes)', 'Contato com quem já falou com a pousada antes.',
+(24, 'Orçamento e reserva', 'Promoção (antigos clientes)', 'Contato com quem já falou com a pousada antes.',
 '{saudacao}, como vai?
 
 Somos da *Pousada Jovimar*, em Aparecida-SP. Encontramos o seu telefone em nosso cadastro, pois em algum momento você entrou em contato conosco.
@@ -566,11 +571,11 @@ Se estiver pensando em visitar Aparecida novamente, estamos à disposição para
 
 Se quiser continuar recebendo nossas informações, é só *responder esta mensagem*. Caso não tenha interesse, este será o nosso último contato. Agradecemos e estamos à disposição! 🙏🏽🤠'),
 
-(24, 'Orçamento e reserva', 'Promoção – resposta positiva', 'Quando a pessoa aceita receber as novidades.',
+(25, 'Orçamento e reserva', 'Promoção – resposta positiva', 'Quando a pessoa aceita receber as novidades.',
 'Obrigado! Vamos adicionar o seu contato à nossa lista. 🙏🏽🤠'),
 
 -- ===== PAGAMENTO =====
-(25, 'Pagamento', 'Formas de pagamento', 'Quando perguntam como pagar.',
+(26, 'Pagamento', 'Formas de pagamento', 'Quando perguntam como pagar.',
 'Funciona assim:
 
 Você faz um *depósito de 50%* do valor total da reserva e, ao chegar à pousada, acerta os *outros 50%*.
@@ -587,7 +592,7 @@ Você tem as seguintes opções de pagamento:
 
 *Não trabalhamos com cheques.*'),
 
-(26, 'Pagamento', 'Dados para depósito e PIX', 'Para enviar a chave PIX e as contas.',
+(27, 'Pagamento', 'Dados para depósito e PIX', 'Para enviar a chave PIX e as contas.',
 'Assim que fizer o pagamento, por gentileza, *envie a foto do comprovante* para confirmarmos com o nosso setor financeiro e inserirmos o crédito na sua reserva.
 
 *Chave PIX (CNPJ):*
@@ -610,7 +615,7 @@ Observação: na Caixa Econômica Federal, o favorecido é *Pousada Jovimar* ou 
 
 Agradecemos a preferência pela Pousada Jovimar!'),
 
-(27, 'Pagamento', 'Pedir depósito (pré-reserva)', 'Quando a pré-reserva ainda não tem pagamento.',
+(28, 'Pagamento', 'Pedir depósito (pré-reserva)', 'Quando a pré-reserva ainda não tem pagamento.',
 '{saudacao}! Tudo bem, Sr(a). {nome}? Meu nome é {atendente}, sou do setor de reservas da *Pousada Jovimar*.
 
 Verificamos que o(a) senhor(a) tem uma *pré-reserva* conosco, código *[código]*, mas *ainda não identificamos o depósito* de garantia.
@@ -625,17 +630,17 @@ A reserva funciona assim:
 
 Estou à disposição para qualquer dúvida. Muito obrigado(a)!'),
 
-(28, 'Pagamento', 'Comprovante recebido', 'Quando o cliente manda o comprovante.',
+(29, 'Pagamento', 'Comprovante recebido', 'Quando o cliente manda o comprovante.',
 'Obrigado! Seu pagamento será encaminhado ao nosso *setor financeiro* e, assim que for verificado, será *creditado na sua reserva* – entraremos em contato para avisar. Fique tranquilo(a)!
 
 Tenha {despedida}! 🤠🙏🏼'),
 
-(29, 'Pagamento', 'Depósito confirmado', 'Quando o financeiro confirma o pagamento.',
+(30, 'Pagamento', 'Depósito confirmado', 'Quando o financeiro confirma o pagamento.',
 'Obrigado! Já *identificamos o seu pagamento* referente à reserva!
 
 Se tiver qualquer dúvida sobre a sua estadia, estamos à disposição. Desde já, desejamos que a sua passagem por Aparecida-SP seja repleta de bons momentos! 🤠🙏🏼'),
 
-(30, 'Pagamento', 'Comprovante ainda com o financeiro', 'Quando o cliente cobra a confirmação do pagamento.',
+(31, 'Pagamento', 'Comprovante ainda com o financeiro', 'Quando o cliente cobra a confirmação do pagamento.',
 'O comprovante da sua transferência *ainda está com o nosso setor financeiro*.
 
 Sempre que o hóspede nos envia a foto do comprovante, encaminhamos ao financeiro, que funciona de *segunda a sexta-feira, das 8h às 17h*.
@@ -643,14 +648,14 @@ Sempre que o hóspede nos envia a foto do comprovante, encaminhamos ao financeir
 Fique tranquilo(a): assim que tivermos o retorno, inserimos o valor na sua reserva e avisamos você. Qualquer dúvida, estamos à disposição. 🤠🙏🏼'),
 
 -- ===== INFORMAÇÕES DA POUSADA =====
-(31, 'Informações da pousada', 'Café da manhã', 'Legenda para enviar junto com o vídeo do café.',
+(32, 'Informações da pousada', 'Café da manhã', 'Legenda para enviar junto com o vídeo do café.',
 'O nosso *café da manhã* é um dos *mais elogiados de Aparecida-SP*!
 
 São várias opções entre pratos quentes e frios: frutas, sucos, ovos mexidos, *bolos caseiros (mais de 10 tipos)*, pães, torradas, leite, iogurte e outros pratos exclusivos da Pousada Jovimar.
 
 E ainda tem algumas *surpresas* que a nossa equipe de cozinha prepara para os hóspedes!'),
 
-(32, 'Informações da pousada', 'Estrutura da pousada', 'Legenda para o vídeo da estrutura.',
+(33, 'Informações da pousada', 'Estrutura da pousada', 'Legenda para o vídeo da estrutura.',
 'Nossa pousada tem uma *estrutura completa* para garantir uma hospedagem pra lá de confortável:
 
 ☀⛱ Piscina adulto e infantil
@@ -660,7 +665,7 @@ E ainda tem algumas *surpresas* que a nossa equipe de cozinha prepara para os h�
 ☕ Café da manhã incluso na diária
 • Almoço e jantar (cobrados à parte)'),
 
-(33, 'Informações da pousada', 'Restaurante', 'Quando perguntam sobre refeições.',
+(34, 'Informações da pousada', 'Restaurante', 'Quando perguntam sobre refeições.',
 'Temos um *restaurante* na pousada que serve *almoço e jantar*, em *self-service ou pratos executivos*, com *comida caseira, tipicamente mineira*!
 
 *Horário do self-service:*
@@ -679,18 +684,18 @@ Também temos *pizzas, lanches, porções e bebidas* – os valores estão no no
 
 Att., Equipe Jovimar'),
 
-(34, 'Informações da pousada', 'Refeições no meio da semana', 'Hospedagem de domingo a quinta.',
+(35, 'Informações da pousada', 'Refeições no meio da semana', 'Hospedagem de domingo a quinta.',
 'Como a sua hospedagem será no *meio da semana*, as *refeições não estão incluídas* no pacote. Isso porque, durante a semana, nosso restaurante alterna entre *self-service e pratos executivos*.
 
 Por isso, deixamos as refeições como *opcionais*: os hóspedes decidem e acertam diretamente no restaurante durante a estadia.'),
 
-(35, 'Informações da pousada', 'Crianças', 'Tarifa para crianças.',
+(36, 'Informações da pousada', 'Crianças', 'Tarifa para crianças.',
 'Esta é a nossa tarifa para crianças:
 
 De *0 a 4 anos*: *cortesia da casa* :)
 De *5 a 9 anos*: pagam apenas *50% do valor*.'),
 
-(36, 'Informações da pousada', 'Pets', 'Regras e valor para pets. Depois, envie os vídeos dos pets.',
+(37, 'Informações da pousada', 'Pets', 'Regras e valor para pets. Depois, envie os vídeos dos pets.',
 'O seu pet é um dos nossos *hóspedes mais queridos*! 💙 Os *pets são bem-vindos* na Pousada Jovimar.
 
 Ele pode ficar *juntinho de você no apartamento* e passear e brincar pela pousada (sempre sob os cuidados do tutor). Nos ambientes de refeição há *locais específicos* para ficar com o pet, sinalizados com plaquinhas.
@@ -699,27 +704,27 @@ Ele pode ficar *juntinho de você no apartamento* e passear e brincar pela pousa
 
 Vou te enviar alguns vídeos dos nossos hóspedes de quatro patas. Será um prazer receber você e o seu pet!'),
 
-(37, 'Informações da pousada', 'Horários de check-in e check-out', 'Quando perguntam os horários de entrada e saída.',
+(38, 'Informações da pousada', 'Horários de check-in e check-out', 'Quando perguntam os horários de entrada e saída.',
 '*CHECK-IN:* a partir das *14h*.
 *CHECK-OUT:* até as *12h*.
 
 Obs.: após o horário de saída, é registrada *automaticamente uma nova diária*. Por isso, é importante consultar a recepção sobre essa possibilidade, pois muitas vezes o apartamento já está reservado para outro hóspede.'),
 
-(38, 'Informações da pousada', 'Entrar mais cedo ou sair mais tarde', 'Pedido de check-in antecipado ou check-out tardio.',
+(39, 'Informações da pousada', 'Entrar mais cedo ou sair mais tarde', 'Pedido de check-in antecipado ou check-out tardio.',
 'A Pousada Jovimar é muito *flexível com os horários*! Se houver disponibilidade, teremos prazer em oferecer a *[entrada antecipada / saída mais tarde]*.
 
 Isso depende da demanda e do fluxo de hóspedes do dia. Se o apartamento estiver disponível, não há *custo adicional*. Pedimos apenas que *confirme com a recepção* durante a sua estadia.
 
 Estamos sempre à disposição para tornar a sua hospedagem a mais confortável possível!'),
 
-(39, 'Informações da pousada', 'Distância até o Santuário', 'Quando perguntam se é longe do Santuário.',
+(40, 'Informações da pousada', 'Distância até o Santuário', 'Quando perguntam se é longe do Santuário.',
 'Ficamos a apenas *3,5 km do Santuário Nacional* — cerca de *5 minutos de carro*. É bem pertinho!
 
 E tem mais: o *ticket do estacionamento do Santuário vale por 24 horas*. Você pode entrar e sair quantas vezes quiser no mesmo dia pagando *uma única vez*. Economia e praticidade!
 
 Essa pequena distância não atrapalha em nada a sua visita: você tem *mais conforto e tranquilidade* na estadia, com acesso rápido ao Santuário sempre que quiser.'),
 
-(40, 'Informações da pousada', 'Distância até o Santuário (grupos)', 'Para romarias e grupos preocupados com a distância.',
+(41, 'Informações da pousada', 'Distância até o Santuário (grupos)', 'Para romarias e grupos preocupados com a distância.',
 'Entendo perfeitamente a preocupação de vocês em ficar mais perto do Santuário.
 
 Nossa pousada fica a apenas *3,5 km do Santuário*, cerca de *5 minutinhos de carro ou ônibus*. Muitos grupos de romaria que se hospedam conosco usam o próprio ônibus: levam o grupo até o Santuário e depois voltam para buscá-lo – uma opção bem prática e confortável.
@@ -730,7 +735,7 @@ A vantagem de se hospedar conosco é justamente oferecer *mais conforto, tranqui
 
 Se precisarem, estou à disposição. Será um prazer receber vocês! 🤠'),
 
-(41, 'Informações da pousada', 'Endereço e localização', 'Endereço completo com o link do mapa.',
+(42, 'Informações da pousada', 'Endereço e localização', 'Endereço completo com o link do mapa.',
 '*Pousada Jovimar*
 Rua Itajubá, 30 – Bairro Itaguaçu
 CEP 12570-000 – Aparecida-SP
@@ -738,7 +743,7 @@ Telefone: *(12) 3105-3627*
 
 Localização: https://maps.app.goo.gl/qz9TF2USXjTPHpx56'),
 
-(42, 'Informações da pousada', 'Como chegar', 'Quando o hóspede pede orientação, e não o link.',
+(43, 'Informações da pousada', 'Como chegar', 'Quando o hóspede pede orientação, e não o link.',
 'Está chegando o dia da sua visita a *Aparecida-SP*!
 
 Estamos felizes que tenha nos escolhido para a sua estadia.
@@ -754,14 +759,14 @@ Em caso de dúvidas, é só perguntar! Aguardamos a sua chegada!
 Um abraço, 🤠🙏🏼
 *Pousada Jovimar – Sinta-se bem, sinta-se em paz.*'),
 
-(43, 'Informações da pousada', 'Piquetão (para romarias a cavalo)', 'Aviso sobre o novo espaço dos cavalos.',
+(44, 'Informações da pousada', 'Piquetão (para romarias a cavalo)', 'Aviso sobre o novo espaço dos cavalos.',
 'Informamos que o espaço anteriormente conhecido como *“Piquetão”* foi desativado em 2025. A partir de 2026, essa área passa a ser destinada ao *estacionamento da pousada* e ao *embarque e desembarque de animais*.
 
 Os cavalos hospedados na pousada passam a ficar em um *novo espaço, ao lado do Bloco Azul*, onde estão os nossos novos piquetes.
 
 Agradecemos a compreensão de todos.'),
 
-(44, 'Informações da pousada', 'Day Use', 'Quando perguntam sobre passar o dia sem se hospedar.',
+(45, 'Informações da pousada', 'Day Use', 'Quando perguntam sobre passar o dia sem se hospedar.',
 '*Day Use na Pousada Jovimar*
 
 O valor do Day Use é de *R$ 50,00 por pessoa*, das *7h às 17h*.
@@ -786,7 +791,7 @@ Qualquer dúvida, estamos à disposição. 🤠
 *Sinta-se bem, sinta-se em paz.* 🌿'),
 
 -- ===== ANTES E DEPOIS DA ESTADIA =====
-(45, 'Antes e depois da estadia', 'Web check-in', 'Enviar logo depois do link de cadastro.',
+(46, 'Antes e depois da estadia', 'Web check-in', 'Enviar logo depois do link de cadastro.',
 'Pedimos, por gentileza, que preencha o link acima: ele é o seu *check-in antecipado*, feito *somente em nome do responsável pela reserva*.
 
 Esse procedimento é *obrigatório* e serve para agilizar o check-in, garantindo uma entrada mais rápida no apartamento e um atendimento ainda melhor.
@@ -795,7 +800,7 @@ Muito obrigada pela atenção e gentileza! 💚
 Qualquer dúvida, estamos à disposição. 🤠
 *Sinta-se bem, sinta-se em paz.* 🌿'),
 
-(46, 'Antes e depois da estadia', 'Chegada se aproximando', 'Alguns dias antes do check-in.',
+(47, 'Antes e depois da estadia', 'Chegada se aproximando', 'Alguns dias antes do check-in.',
 'Olá, {nome}, tudo bem? Aqui é da *Pousada Jovimar*! Estamos entrando em contato para saber se está *tudo certo para a sua chegada*.
 
 A data já está se aproximando e estamos ansiosos para receber vocês!
@@ -805,7 +810,7 @@ Qualquer dúvida, é só nos chamar. Estamos à disposição.
 Atenciosamente,
 {atendente} e Equipe Jovimar'),
 
-(47, 'Antes e depois da estadia', 'Agradecimento pela hospedagem', 'Depois do check-out.',
+(48, 'Antes e depois da estadia', 'Agradecimento pela hospedagem', 'Depois do check-out.',
 '{saudacao}, {nome}! Tudo bem com você?
 
 Esta mensagem é para *agradecer pela sua hospedagem* conosco. Esperamos que tenha feito uma boa viagem de volta para casa.
@@ -816,7 +821,7 @@ Um abraço,
 {atendente} e Equipe Jovimar'),
 
 -- ===== CANCELAMENTO E ESTORNO =====
-(48, 'Cancelamento e estorno', 'Política de cancelamento', 'Reservas com pagamento antecipado.',
+(49, 'Cancelamento e estorno', 'Política de cancelamento', 'Reservas com pagamento antecipado.',
 '*Política de cancelamento para reservas com pagamento antecipado*
 (conforme Deliberação Normativa n.º 165/95 da EMBRATUR)
 
@@ -830,7 +835,7 @@ Um abraço,
 
 5. Como o nosso tarifário muda conforme a temporada e os feriados, o crédito de 100% ou 50% é *em valor*, e não necessariamente em número de diárias.'),
 
-(49, 'Cancelamento e estorno', 'Crédito na casa', 'Quando o hóspede não pode vir e o valor vira crédito.',
+(50, 'Cancelamento e estorno', 'Crédito na casa', 'Quando o hóspede não pode vir e o valor vira crédito.',
 'Olá, {nome}, tudo bem?
 
 Me chamo {atendente} e faço parte da equipe de atendimento e da organização de grupos da *Pousada Jovimar*. Estou aqui para tirar todas as suas dúvidas e dar continuidade ao seu atendimento. 🤠🙏🏼
@@ -845,7 +850,7 @@ O prazo conta a partir da data em que seria o seu check-in (*[data do check-in]*
 
 Qualquer dúvida, estamos à disposição.'),
 
-(50, 'Cancelamento e estorno', 'Estorno no cartão', 'Devolução de pagamento feito no cartão.',
+(51, 'Cancelamento e estorno', 'Estorno no cartão', 'Devolução de pagamento feito no cartão.',
 '{saudacao}, Sr(a). {nome}!
 
 Sentimos muito que não possa vir na data solicitada.
@@ -858,7 +863,7 @@ Sua solicitação já foi encaminhada ao nosso setor financeiro.
 
 Desejamos {despedida}!'),
 
-(51, 'Cancelamento e estorno', 'Estorno no PIX', 'Devolução de pagamento feito por PIX.',
+(52, 'Cancelamento e estorno', 'Estorno no PIX', 'Devolução de pagamento feito por PIX.',
 '{saudacao}, Sr(a). {nome}!
 
 Sentimos muito que não possa vir na data solicitada.
@@ -873,7 +878,7 @@ Agradecemos a compreensão e seguimos à disposição!
 
 Desejamos {despedida}!'),
 
-(52, 'Cancelamento e estorno', 'Pedido de estorno recebido', 'Confirmação de que o estorno foi encaminhado ao financeiro.',
+(53, 'Cancelamento e estorno', 'Pedido de estorno recebido', 'Confirmação de que o estorno foi encaminhado ao financeiro.',
 'Acabei de verificar e já encaminhei o seu *pedido de estorno* ao setor financeiro, que funciona de *segunda a sexta-feira, das 8h às 17h*. O prazo para a conclusão é de *até 5 dias úteis*.
 
 Fique tranquilo(a): assim que o estorno for realizado, enviaremos o comprovante.
@@ -881,7 +886,7 @@ Fique tranquilo(a): assim que o estorno for realizado, enviaremos o comprovante.
 Agradecemos por ter escolhido a Pousada Jovimar!'),
 
 -- ===== SERVIÇOS E EVENTOS =====
-(53, 'Serviços e eventos', 'Passeio de balsa', 'Valores do passeio de balsa e da van.',
+(54, 'Serviços e eventos', 'Passeio de balsa', 'Valores do passeio de balsa e da van.',
 '💲 *Valores do passeio de balsa:*
 
 Adultos: *R$ 38,00*
@@ -892,7 +897,7 @@ Crianças (de 6 a 12 anos): *R$ 23,00*
 
 🎟️ *Pacote van + passeio de balsa:* [valor]'),
 
-(54, 'Serviços e eventos', 'Batismo', 'Quando o cliente vem para um batizado.',
+(55, 'Serviços e eventos', 'Batismo', 'Quando o cliente vem para um batizado.',
 '{saudacao}, {nome}! Somos do setor de reservas da *Pousada Jovimar*. Em nosso site estão todas as informações necessárias para a realização de *batismo em Aparecida-SP*.
 
 É só acessar:
@@ -900,7 +905,7 @@ https://pousadajovimar.com.br/conteudo/saiba-como-batizar-o-seu-filho-no-santuar
 
 Contamos também com uma *estrutura completa para a confraternização* do batismo (almoço, jantar ou café), tornando esse momento em família ainda mais especial.'),
 
-(55, 'Serviços e eventos', 'Bolos', 'Encomenda de bolos.',
+(56, 'Serviços e eventos', 'Bolos', 'Encomenda de bolos.',
 '*Bolo quadrado com cobertura e recheio*
 (não fazemos dois tipos de recheio no mesmo bolo)
 
@@ -922,7 +927,7 @@ Contamos também com uma *estrutura completa para a confraternização* do batis
 
 *Coberturas:* coco, chocolate ou doce de leite.'),
 
-(56, 'Serviços e eventos', 'Decoração do quarto', 'Pedido para enfeitar o quarto (aniversário, lua de mel...).',
+(57, 'Serviços e eventos', 'Decoração do quarto', 'Pedido para enfeitar o quarto (aniversário, lua de mel...).',
 'Nós, da *Pousada Jovimar*, ficamos muito felizes em fazer parte de um momento tão especial para vocês! 💖
 
 Trabalhamos com um *pacote personalizado*, que inclui:
@@ -937,7 +942,7 @@ Se tiver interesse em fechar esse pacote, é só nos avisar! Enviaremos o orçam
 Será um prazer tornar esse dia ainda mais inesquecível!
 Equipe Jovimar'),
 
-(57, 'Serviços e eventos', 'Festa de São João e Tradições Tropeiras', 'Divulgação da festa junina (atualize datas e valores a cada ano).',
+(58, 'Serviços e eventos', 'Festa de São João e Tradições Tropeiras', 'Divulgação da festa junina (atualize datas e valores a cada ano).',
 '🎉🌽 *Festa de São João & Festival Tradições Tropeiras* 🌽🎉
 Vem aí uma das festas mais esperadas do ano!
 
@@ -967,6 +972,8 @@ https://www.instagram.com/reel/DLFUSAbsx9g/
 Uma festa preparada com muito carinho, celebrando as tradições tropeiras e o clima de São João.
 
 Esperamos vocês para viver momentos especiais com a gente! 🎶✨');
+
+UPDATE mensagens SET principal = 1 WHERE titulo IN ('Saudação inicial', 'Encerramento');
 
 -- -------------------------------------------------------------
 --  PERGUNTAS DE CHECAGEM (uma por etapa)
