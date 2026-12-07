@@ -337,8 +337,6 @@ Sou {atendente}, da *Pousada Jovimar*, e darei continuidade ao seu atendimento. 
 (2, 'Início e encerramento', 'Encerramento', 'Última mensagem do atendimento, para fechar a conversa.',
 'Fico à disposição para esclarecer qualquer dúvida e auxiliar em sua reserva. 🤠🙏
 
-Qualquer dúvida, estamos à disposição. 🤠
-
 *Sinta-se bem, sinta-se em paz.*'),
 
 (3, 'Início e encerramento', 'Dados para o orçamento', 'Logo depois da saudação, para coletar os dados e montar o orçamento.',
