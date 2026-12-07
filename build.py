@@ -186,13 +186,6 @@ def gerar_index(con, info, etapas):
     <p class="sobretitulo">Treinamento da Recepção</p>
     <h1>Bem-vindo(a) à equipe <span>{e(info['nome'])}</span>!</h1>
     <p>Aqui você vai aprender, etapa por etapa, tudo o que precisa para receber nossos hóspedes do jeitinho Jovimar.</p>
-    <form class="nome-form" id="nome-form">
-      <label for="nome-colab">Como podemos te chamar?</label>
-      <div class="linha">
-        <input id="nome-colab" type="text" placeholder="Digite seu nome" autocomplete="given-name">
-        <button class="btn" type="submit">Começar</button>
-      </div>
-    </form>
     <p class="saudacao" id="saudacao" hidden></p>
   </div>
   <div class="hero-pocoto">

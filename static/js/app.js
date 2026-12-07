@@ -1,15 +1,18 @@
 /* =========================================================
    Treinamento Recepção – Pousada Jovimar
-   Progresso salvo no navegador (localStorage)
+   Progresso salvo no navegador (localStorage), separado por usuário
    ========================================================= */
 (function () {
   "use strict";
 
-  const CHAVE = "jovimar_treinamento_v1";
+  const U = window.JOVIMAR_USUARIO;   // definido por login.js
+  if (!U) return;                      // sem login: a tela de login está aberta
+  const CHAVE = "jovimar_treinamento_v1_" + U.usuario;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
   const estado = carregar();
+  estado.nome = U.nome;
   function carregar() {
     try { return Object.assign({ nome: "", feitas: [], nota: null }, JSON.parse(localStorage.getItem(CHAVE))); }
     catch (_) { return { nome: "", feitas: [], nota: null }; }
@@ -58,13 +61,11 @@
     const grid = $("#etapas-grid");
     if (!grid) return;
     const total = Number(grid.dataset.total);
-    const form = $("#nome-form");
     const saud = $("#saudacao");
     const balao = $("#balao-inicio");
 
     function atualizarNome() {
       if (estado.nome) {
-        form.hidden = true;
         saud.hidden = false;
         const n = primeiroNome();
         saud.textContent = `Que bom te ver, ${n}!`;
@@ -76,12 +77,6 @@
             : `Uhuul, <strong>${esc(n)}</strong>! Todas as etapas feitas. Agora é a <strong>avaliação final</strong>!`;
       }
     }
-    form.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const v = $("#nome-colab").value.trim();
-      if (!v) return $("#nome-colab").focus();
-      estado.nome = v; salvar(); atualizarNome();
-    });
     atualizarNome();
 
     let proxima = null;
