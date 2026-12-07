@@ -263,7 +263,7 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
 <p>O crédito é <strong>em valor</strong>, e não em número de diárias (o tarifário muda por temporada e feriados).</p>
 
 <h3>Restaurante</h3>
-<p>Comida caseira, <strong>tipicamente mineira</strong>. O <strong>self-service custa R$ 52,00</strong> por adulto, e também temos <strong>pizzas, lanches, porções e bebidas</strong>. <strong>Não abrimos para o jantar aos domingos.</strong> No meio da semana, as refeições não entram no pacote: o hóspede acerta direto no restaurante.</p>
+<p>Comida caseira, <strong>tipicamente mineira</strong>. Horários: <strong>café da manhã das 7h às 9h</strong> (incluso na diária), <strong>almoço das 11h30 às 14h</strong> e <strong>jantar das 18h30 às 21h</strong>. O <strong>self-service custa R$ 52,00</strong> por adulto, e também temos <strong>pizzas, lanches, porções e bebidas</strong>. <strong>Não abrimos para o jantar aos domingos.</strong> No meio da semana, as refeições não entram no pacote: o hóspede acerta direto no restaurante.</p>
 
 <div class="dica"><strong>Na área da piscina</strong> é proibido consumir bebidas que não tenham sido compradas na pousada.</div>'),
 
@@ -677,9 +677,10 @@ E ainda tem algumas *surpresas* que a nossa equipe de cozinha prepara para os h�
 (34, 'Informações da pousada', 'Restaurante', 'Quando perguntam sobre refeições.',
 'Temos um *restaurante* na pousada que serve *almoço e jantar*, em *self-service ou pratos executivos*, com *comida caseira, tipicamente mineira*!
 
-*Horário do self-service:*
-Almoço: das *12h às 14h*
-Jantar: das *19h às 21h30*
+*Horários:*
+☕ Café da manhã: das *7h às 9h* (incluso na diária)
+🍽️ Almoço (self-service): das *11h30 às 14h*
+🌙 Jantar (self-service): das *18h30 às 21h*
 
 *Valores:*
 Adulto: *R$ 52,00*
