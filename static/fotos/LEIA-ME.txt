@@ -1,0 +1,9 @@
+Coloque aqui as fotos da pousada com estes nomes (JPG, de preferência até ~500 KB cada):
+
+  fachada.jpg   piscina.jpg   infantil.jpg
+  quarto.jpg    cafe.jpg      recepcao.jpg
+
+Para trocar nomes/legendas ou adicionar mais fotos, edite a tabela "fotos" em database/dados.sql.
+Enquanto a foto não existir, o site mostra um cartão verde com ícone no lugar.
+
+Logo: salve como static/img/logo.png que ela aparece automaticamente no topo do site.
