@@ -341,3 +341,5 @@ html.sem-login body > header, html.sem-login body > main, html.sem-login body > 
 @media (max-width: 760px) { .login-pocoto { display: none; } }
 
 .login-form[hidden] { display: none; }
+
+.contato { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 22px 0 6px; }

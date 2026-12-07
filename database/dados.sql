@@ -11,7 +11,10 @@ INSERT INTO info (chave, valor) VALUES
 ('cidade',        'Aparecida – SP'),
 ('endereco',      'Rua Itajubá, 30 – Bairro Itaguaçu – CEP 12570-000 – Aparecida/SP'),
 ('drive_pasta',   'https://drive.google.com/drive/folders/1QJ66r_lx3FDN3iMIMbajfcTKKsazQOv4'),
-('instagram_reel','https://www.instagram.com/reel/DcbZU0SOSwo/');
+('telefone',      '(12) 3105-3627'),
+('telefone_link', 'tel:+551231053627'),
+('instagram',     'https://www.instagram.com/pousadajovimar/'),
+('mapa',          'https://maps.app.goo.gl/qz9TF2USXjTPHpx56');
 
 -- -------------------------------------------------------------
 --  FOTOS  (arquivos em static/fotos/)
@@ -780,11 +783,14 @@ Se precisarem, estou à disposição. Será um prazer receber vocês! 🤠'),
 (47, 'Informações da pousada', 'Endereço', 'Endereço completo.',
 '*Pousada Jovimar*
 Rua Itajubá, 30 – Bairro Itaguaçu
-CEP 12570-000 – Aparecida-SP'),
+CEP 12570-000 – Aparecida-SP
+Telefone: *(12) 3105-3627*
+
+Localização: https://maps.app.goo.gl/qz9TF2USXjTPHpx56'),
 
 (48, 'Informações da pousada', 'Localização (link do mapa)', 'Link do Google Maps.',
 'Segue o link da nossa localização:
-https://maps.app.goo.gl/sVAyMVUkwKPaMRuY9'),
+https://maps.app.goo.gl/qz9TF2USXjTPHpx56'),
 
 (49, 'Informações da pousada', 'Como chegar', 'Quando o hóspede pede orientação, e não o link.',
 'Está chegando o dia da sua visita a *Aparecida-SP*!

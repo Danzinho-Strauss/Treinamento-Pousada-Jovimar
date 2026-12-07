@@ -68,6 +68,10 @@ def pagina(arquivo: str, titulo: str, conteudo: str, ativo: str, info: dict, cor
         nome_pousada=e(info["nome"]),
         cidade=e(info["cidade"]),
         drive=e(info["drive_pasta"]),
+        telefone=e(info["telefone"]),
+        telefone_link=e(info["telefone_link"]),
+        instagram=e(info["instagram"]),
+        mapa=e(info["mapa"]),
     )
     (SAIDA / arquivo).write_text(final, encoding="utf-8")
 
@@ -207,7 +211,11 @@ def gerar_index(con, info, etapas):
 <section>
   <h2 class="secao-titulo">Conheça a nossa casa</h2>
   <div class="galeria">{''.join(fotos)}</div>
-  <p class="centro"><a class="btn btn-sec" href="{e(info['instagram_reel'])}" target="_blank" rel="noopener">Ver vídeo da pousada no Instagram</a></p>
+  <div class="contato">
+    <a class="btn" href="{e(info['instagram'])}" target="_blank" rel="noopener">Instagram da pousada</a>
+    <a class="btn btn-sec" href="{e(info['telefone_link'])}">Telefone {e(info['telefone'])}</a>
+    <a class="btn btn-sec" href="{e(info['mapa'])}" target="_blank" rel="noopener">Ver no mapa</a>
+  </div>
 </section>
 
 <p class="centro pequeno"><button class="link" id="reiniciar">↺ Reiniciar meu progresso</button></p>
