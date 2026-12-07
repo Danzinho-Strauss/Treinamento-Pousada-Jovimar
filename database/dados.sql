@@ -399,7 +399,7 @@ Nos períodos de *férias*, os preços são diferenciados.'),
 
 (8, 'Início do atendimento', 'Resposta no Instagram (direta)', 'Para levar o cliente do Instagram para o WhatsApp.',
 'Ficaremos felizes em receber você na Pousada! Pode nos chamar no *WhatsApp*? Por lá conseguimos apresentar melhor a estrutura da Pousada Jovimar e preparar o seu orçamento. É só clicar no link e nos chamar:
-https://api.whatsapp.com/send?1=pt_BR&phone=5512996314234'),
+https://wa.me/5512991406609'),
 
 (9, 'Início do atendimento', 'Resposta no Instagram (comentário)', 'Quando a pessoa comentou em uma publicação.',
 'Olá, tudo bem? 🤠
@@ -409,7 +409,7 @@ Vimos que você comentou em nossa publicação! 🤗
 Gostaria de receber mais informações sobre a abençoada cidade de *Aparecida* e a indicação de um lugar excelente para se hospedar?
 
 É só clicar no link e nos chamar – estamos à disposição! 🤠🤠
-https://api.whatsapp.com/send?1=pt_BR&phone=5512996314234
+https://wa.me/5512991406609
 
 *Setor de Reservas – Pousada Jovimar*'),
 
