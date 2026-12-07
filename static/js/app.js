@@ -43,8 +43,8 @@
         if (!acertou && !opts.umaTentativa) b.disabled = true;
         fb.className = "feedback " + (acertou ? "bom" : "ruim");
         fb.textContent = acertou
-          ? "🎉 Isso aí! " + p.explicacao
-          : opts.umaTentativa ? "😕 Não foi dessa vez. " + p.explicacao : "🐴 Quase! Tenta de novo.";
+          ? "Isso aí! " + p.explicacao
+          : opts.umaTentativa ? "Não foi dessa vez. " + p.explicacao : "Quase! Tenta de novo.";
         container.appendChild(fb);
         aoResponder(acertou);
       });
@@ -67,13 +67,13 @@
         form.hidden = true;
         saud.hidden = false;
         const n = primeiroNome();
-        saud.textContent = `Que bom te ver, ${n}! 🤠`;
+        saud.textContent = `Que bom te ver, ${n}!`;
         const qtd = estado.feitas.length;
         balao.innerHTML = qtd === 0
-          ? `Bora começar, <strong>${esc(n)}</strong>? Clica na <strong>Etapa 1</strong>! 🐴`
+          ? `Bora começar, <strong>${esc(n)}</strong>? Clica na <strong>Etapa 1</strong>!`
           : qtd < total
-            ? `Mandou bem, <strong>${esc(n)}</strong>! Já são ${qtd} etapa(s). Continua que tá ficando bonito! 💚`
-            : `Uhuul, <strong>${esc(n)}</strong>! Todas as etapas feitas. Agora é a <strong>avaliação final</strong>! 🏆`;
+            ? `Mandou bem, <strong>${esc(n)}</strong>! Já são ${qtd} etapa(s). Continua que tá ficando bonito!`
+            : `Uhuul, <strong>${esc(n)}</strong>! Todas as etapas feitas. Agora é a <strong>avaliação final</strong>!`;
       }
     }
     form.addEventListener("submit", (ev) => {
@@ -91,12 +91,12 @@
         const liberado = estado.feitas.length >= total;
         card.classList.toggle("bloqueada", !liberado);
         card.classList.toggle("atual", liberado && estado.nota === null);
-        st.textContent = estado.nota !== null ? `Nota ${estado.nota}/10` : liberado ? "Liberada!" : "🔒";
+        st.textContent = estado.nota !== null ? `Nota ${estado.nota}/10` : liberado ? "Liberada!" : "Bloqueada";
         return;
       }
       if (feita(card.dataset.etapa)) { card.classList.add("feita"); st.textContent = "✓ Concluída"; }
       else if (!proxima) { proxima = card; card.classList.add("atual"); st.textContent = "Você está aqui"; }
-      else { card.classList.add("bloqueada"); st.textContent = "🔒"; }
+      else { card.classList.add("bloqueada"); st.textContent = "Bloqueada"; }
     });
 
     const pct = Math.round((estado.feitas.length / total) * 100);
@@ -135,8 +135,8 @@
 
     function jaConcluida() {
       btn.disabled = true;
-      btn.textContent = "✅ Etapa concluída!";
-      dica.textContent = "Siga para a próxima etapa. 👇";
+      btn.textContent = "Etapa concluída!";
+      dica.textContent = "Siga para a próxima etapa.";
       $("#btn-proxima").classList.add("btn-grande");
     }
 
@@ -144,7 +144,7 @@
     if (q) {
       const p = JSON.parse(q.dataset.pergunta);
       montarPergunta(q, p, (ok) => {
-        if (ok && !feita(id)) { btn.disabled = false; dica.textContent = "Agora sim! Clique para concluir. 🎉"; }
+        if (ok && !feita(id)) { btn.disabled = false; dica.textContent = "Agora sim! Clique para concluir."; }
       });
     }
     if (feita(id)) jaConcluida();
@@ -154,7 +154,7 @@
       salvar(); marcarTrilha(); jaConcluida();
       const balao = $(".pocoto .balao");
       const n = primeiroNome();
-      balao.innerHTML = `Etapa concluída${n ? ", <strong>" + esc(n) + "</strong>" : ""}! 🎉 Bora pra próxima?`;
+      balao.innerHTML = `Etapa concluída${n ? ", <strong>" + esc(n) + "</strong>" : ""}! Bora pra próxima?`;
       $(".pocoto-img").style.animation = "pulo .6s ease-in-out 3";
       confete(1200);
     });
@@ -191,9 +191,9 @@
       const d = new Date().getDay();
       const novo = d === 0 || d >= 4;
       uh.innerHTML = `<div class="card-hoje">
-        <div class="camisa ${novo ? "novo" : "antigo"}">👕</div>
+        <div class="camisa ${novo ? "novo" : "antigo"}"></div>
         <div><small>Hoje é <strong>${dias[d]}</strong>, então o uniforme do dia é:</small><br>
-        <strong style="font-size:1.25rem">${novo ? "Uniforme novo (verde-claro) 💚" : "Uniforme antigo"}</strong><br>
+        <strong style="font-size:1.25rem">${novo ? "Uniforme novo (verde-claro)" : "Uniforme antigo"}</strong><br>
         <small>Lembrete: em <strong>feriados</strong> usamos sempre o uniforme novo.</small></div></div>`;
     }
   }
@@ -221,22 +221,53 @@
     $$(".btn-copiar").forEach((b) => b.addEventListener("click", async () => {
       const card = b.closest(".msg-card");
       let texto = $(".msg-raw", card).value;
-      if (inNome.value.trim()) texto = texto.split("{nome}").join(inNome.value.trim());
-      if (inAt.value.trim()) texto = texto.split("{atendente}").join(inAt.value.trim());
+      texto = texto.split("{nome}").join(inNome.value.trim() || "[nome do hóspede]");
+      texto = texto.split("{atendente}").join(inAt.value.trim() || "[seu nome]");
       try { await navigator.clipboard.writeText(texto); }
       catch (_) {
         const t = document.createElement("textarea");
         t.value = texto; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
       }
-      b.textContent = "✅ Copiado!"; b.classList.add("copiado");
+      b.textContent = "Copiado!"; b.classList.add("copiado");
       const toast = $("#toast"); toast.classList.add("show");
-      setTimeout(() => { b.textContent = "📋 Copiar mensagem"; b.classList.remove("copiado"); toast.classList.remove("show"); }, 2000);
+      setTimeout(() => { b.textContent = "Copiar mensagem"; b.classList.remove("copiado"); toast.classList.remove("show"); }, 2000);
     }));
 
+    let cat = "";
+    const busca = $("#busca-msg");
+    const semAcento = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    function filtrar() {
+      const termo = semAcento(busca.value.trim());
+      let n = 0;
+      $$(".msg-card").forEach((c) => {
+        const ok = (!cat || c.dataset.cat === cat) && (!termo || semAcento(c.dataset.busca).includes(termo));
+        c.hidden = !ok;
+        if (ok) n++;
+      });
+      $("#msg-total").textContent = n + (n === 1 ? " mensagem" : " mensagens");
+      $("#msg-nada").hidden = n > 0;
+    }
     $$(".filtro").forEach((f) => f.addEventListener("click", () => {
+      cat = f.dataset.cat;
       $$(".filtro").forEach((x) => x.classList.toggle("ativo", x === f));
-      $$(".msg-card").forEach((c) => (c.hidden = !!f.dataset.cat && c.dataset.cat !== f.dataset.cat));
+      filtrar();
     }));
+    busca.addEventListener("input", filtrar);
+    filtrar();
+
+    // mensagens longas: mostrar o início e um botão "ver completa"
+    $$(".msg-preview").forEach((pv) => {
+      if (pv.scrollHeight > 300) {
+        pv.classList.add("recolhida");
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "link ver-mais"; b.textContent = "Ver mensagem completa";
+        b.addEventListener("click", () => {
+          const rec = pv.classList.toggle("recolhida");
+          b.textContent = rec ? "Ver mensagem completa" : "Recolher";
+        });
+        pv.after(b);
+      }
+    });
   }
 
   /* ---------------- avaliação final ---------------- */
@@ -259,7 +290,7 @@
       montarPergunta($("#av-pergunta"), perguntas[i], (ok) => {
         if (ok) acertos++;
         $("#av-proxima").hidden = false;
-        $("#av-proxima").textContent = i + 1 < perguntas.length ? "Próxima →" : "Ver resultado 🏆";
+        $("#av-proxima").textContent = i + 1 < perguntas.length ? "Próxima →" : "Ver resultado";
       }, { umaTentativa: true });
     }
     $("#av-proxima").addEventListener("click", () => {
@@ -280,24 +311,24 @@
         <div class="resultado">
           <img src="static/img/pocoto-acenando.png" alt="Pocotó comemorando">
           <div class="nota">${acertos}/10</div>
-          <h2>Parabéns, ${esc(primeiroNome() || nome)}! 🎉</h2>
-          <p>Você concluiu o treinamento da recepção. O Pocotó e toda a equipe agradecem a sua dedicação! 💚🤠</p>
+          <h2>Parabéns, ${esc(primeiroNome() || nome)}!</h2>
+          <p>Você concluiu o treinamento da recepção. O Pocotó e toda a equipe agradecem a sua dedicação.</p>
           <div class="certificado">
             <h2>Seja bem-vindo(a)!</h2>
             <p>A <strong>Pousada Jovimar</strong> certifica que</p>
             <p class="nome-cert">${esc(nome)}</p>
             <p>concluiu o <strong>Treinamento da Recepção</strong> com <strong>${acertos} de 10</strong> acertos.</p>
-            <p>Obrigado por fazer parte da nossa família! Que cada hóspede sinta, no seu atendimento, o carinho de estar em casa. 💚</p>
+            <p>Obrigado por fazer parte da nossa família! Que cada hóspede sinta, no seu atendimento, o carinho de estar em casa.</p>
             <p class="pequeno">${hoje}</p>
           </div>
-          <p style="margin-top:22px"><button class="btn" onclick="window.print()">🖨️ Imprimir certificado</button>
+          <p style="margin-top:22px"><button class="btn" onclick="window.print()">Imprimir certificado</button>
           <a class="btn btn-sec" href="index.html">Voltar ao início</a></p>
         </div>` : `
         <div class="resultado">
           <img src="static/img/pocoto-pensando.png" alt="Pocotó">
           <div class="nota">${acertos}/10</div>
           <h2>Quase lá, ${esc(primeiroNome() || nome)}!</h2>
-          <p>Você precisa de <strong>7 acertos</strong> para concluir. Revise as etapas e tente de novo – o Pocotó confia em você! 🐴💪</p>
+          <p>Você precisa de <strong>7 acertos</strong> para concluir. Revise as etapas e tente de novo – o Pocotó confia em você!</p>
           <p><button class="btn" onclick="location.reload()">Tentar novamente</button>
           <a class="btn btn-sec" href="index.html">Revisar etapas</a></p>
         </div>`;

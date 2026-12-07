@@ -51,9 +51,9 @@ def logo_html() -> str:
 
 def pagina(arquivo: str, titulo: str, conteudo: str, ativo: str, info: dict, corpo_classe: str = "") -> None:
     nav_itens = [
-        ("index.html", "🏠 Início"),
-        ("mensagens.html", "💬 Mensagens"),
-        ("avaliacao.html", "🏆 Avaliação final"),
+        ("index.html", "Início"),
+        ("mensagens.html", "Mensagens"),
+        ("avaliacao.html", "Avaliação final"),
     ]
     nav = "".join(
         f'<a href="{href}"{" class=ativo" if href == ativo else ""}>{rotulo}</a>'
@@ -86,7 +86,7 @@ def duracao_txt(seg) -> str:
 
 
 def midia_html(m: sqlite3.Row, drive_pasta: str, num: int = 0) -> str:
-    icone = "🎬" if m["tipo"] == "video" else "📄"
+    icone = "VÍDEO" if m["tipo"] == "video" else "DOC"
     desc = f'<p>{e(m["descricao"])}</p>' if m["descricao"] else ""
     if m["arquivo"] and m["tipo"] == "video":
         arq = e(m["arquivo"])
@@ -94,7 +94,7 @@ def midia_html(m: sqlite3.Row, drive_pasta: str, num: int = 0) -> str:
         capa = f"static/videos/capas/{nome}.jpg"
         poster = f' poster="{capa}"' if (STATIC / "videos" / "capas" / f"{nome}.jpg").exists() else ""
         rotulo = f'<span class="video-num">{num}</span>' if num else ""
-        dur = f'<span class="video-dur">⏱ {duracao_txt(m["duracao"])}</span>' if m["duracao"] else ""
+        dur = f'<span class="video-dur">{duracao_txt(m["duracao"])}</span>' if m["duracao"] else ""
         return f"""
 <div class="midia midia-video" data-video="{e(nome)}">
   <div class="midia-cab">{rotulo}<div><h4>{e(m['titulo'])}</h4>{desc}</div>{dur}<span class="visto">✓ Assistido</span></div>
@@ -106,7 +106,7 @@ def midia_html(m: sqlite3.Row, drive_pasta: str, num: int = 0) -> str:
   <div class="midia-icone">{icone}</div>
   <div>
     <h4>{e(m['titulo'])}</h4>{desc}
-    <a class="btn" href="static/{e(m['arquivo'])}" download>⬇ Baixar documento</a>
+    <a class="btn" href="static/{e(m['arquivo'])}" download>Baixar documento</a>
   </div>
 </div>"""
     if m["drive_id"]:
@@ -114,10 +114,10 @@ def midia_html(m: sqlite3.Row, drive_pasta: str, num: int = 0) -> str:
         extra = ""
         if m["tipo"] == "documento":
             extra = (f'<a class="btn btn-sec" target="_blank" rel="noopener" '
-                     f'href="https://drive.google.com/file/d/{did}/view">↗ Abrir em tela cheia</a>')
+                     f'href="https://drive.google.com/file/d/{did}/view">Abrir em tela cheia</a>')
         return f"""
 <div class="midia midia-{m['tipo']}">
-  <h4>{icone} {e(m['titulo'])}</h4>{desc}
+  <h4>{e(m['titulo'])}</h4>{desc}
   <div class="embed"><iframe src="https://drive.google.com/file/d/{did}/preview"
        allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
   {extra}
@@ -128,7 +128,7 @@ def midia_html(m: sqlite3.Row, drive_pasta: str, num: int = 0) -> str:
   <div>
     <h4>{e(m['titulo'])}</h4>{desc}
     <p class="aviso">Em breve aqui. Enquanto isso, acesse a pasta de materiais.</p>
-    <a class="btn btn-sec" target="_blank" rel="noopener" href="{e(drive_pasta)}">📁 Abrir pasta no Drive</a>
+    <a class="btn btn-sec" target="_blank" rel="noopener" href="{e(drive_pasta)}">Abrir pasta no Drive</a>
   </div>
 </div>"""
 
@@ -159,7 +159,6 @@ def gerar_index(con, info, etapas):
         cards.append(f"""
 <a class="etapa-card" href="etapa-{et['slug']}.html" data-etapa="{et['id']}" data-ordem="{et['ordem']}">
   <div class="etapa-num">Etapa {et['ordem']}</div>
-  <div class="etapa-icone">{et['icone']}</div>
   <h3>{e(et['titulo'])}</h3>
   <p>{e(et['resumo'])}</p>
   <span class="etapa-status"></span>
@@ -167,7 +166,6 @@ def gerar_index(con, info, etapas):
     cards.append("""
 <a class="etapa-card etapa-final" href="avaliacao.html" data-etapa="final">
   <div class="etapa-num">Final</div>
-  <div class="etapa-icone">🏆</div>
   <h3>Avaliação final</h3>
   <p>10 questões gerais para fechar o treinamento com chave de ouro.</p>
   <span class="etapa-status"></span>
@@ -179,27 +177,27 @@ def gerar_index(con, info, etapas):
             fotos.append(f'<figure class="foto"><img src="static/fotos/{e(f["arquivo"])}" '
                          f'alt="{e(f["legenda"])}" loading="lazy"><figcaption>{e(f["legenda"])}</figcaption></figure>')
         else:
-            fotos.append(f'<figure class="foto foto-vazia"><span>{f["icone"]}</span>'
+            fotos.append(f'<figure class="foto foto-vazia">'
                          f'<figcaption>{e(f["legenda"])}</figcaption></figure>')
 
     conteudo = f"""
 <section class="hero">
   <div class="hero-texto">
     <p class="sobretitulo">Treinamento da Recepção</p>
-    <h1>Bem-vindo(a) à equipe <span>{e(info['nome'])}</span>! 💚</h1>
+    <h1>Bem-vindo(a) à equipe <span>{e(info['nome'])}</span>!</h1>
     <p>Aqui você vai aprender, etapa por etapa, tudo o que precisa para receber nossos hóspedes do jeitinho Jovimar.</p>
     <form class="nome-form" id="nome-form">
       <label for="nome-colab">Como podemos te chamar?</label>
       <div class="linha">
         <input id="nome-colab" type="text" placeholder="Digite seu nome" autocomplete="given-name">
-        <button class="btn" type="submit">Começar 🐴</button>
+        <button class="btn" type="submit">Começar</button>
       </div>
     </form>
     <p class="saudacao" id="saudacao" hidden></p>
   </div>
   <div class="hero-pocoto">
     <img src="static/img/pocoto-acenando.png" alt="Pocotó, o mascote da Pousada Jovimar">
-    <div class="balao" id="balao-inicio">Ôôô! Eu sou o <strong>Pocotó</strong> e vou te acompanhar em todo o treinamento! 🤠</div>
+    <div class="balao" id="balao-inicio">Ôôô! Eu sou o <strong>Pocotó</strong> e vou te acompanhar em todo o treinamento!</div>
   </div>
 </section>
 
@@ -216,7 +214,7 @@ def gerar_index(con, info, etapas):
 <section>
   <h2 class="secao-titulo">Conheça a nossa casa</h2>
   <div class="galeria">{''.join(fotos)}</div>
-  <p class="centro"><a class="btn btn-sec" href="{e(info['instagram_reel'])}" target="_blank" rel="noopener">📸 Ver vídeo da pousada no Instagram</a></p>
+  <p class="centro"><a class="btn btn-sec" href="{e(info['instagram_reel'])}" target="_blank" rel="noopener">Ver vídeo da pousada no Instagram</a></p>
 </section>
 
 <p class="centro pequeno"><button class="link" id="reiniciar">↺ Reiniciar meu progresso</button></p>
@@ -232,7 +230,7 @@ def gerar_etapas(con, info, etapas):
         if midias:
             videos = [m for m in midias if m["tipo"] == "video"]
             titulo = "Vídeo-aulas" if len(videos) > 1 else ("Vídeo" if videos else "Materiais")
-            contador = (f'<p class="videos-contador" data-total="{len(videos)}">🎬 <span>0</span> de {len(videos)} vídeos assistidos</p>'
+            contador = (f'<p class="videos-contador" data-total="{len(videos)}"><span>0</span> de {len(videos)} vídeos assistidos</p>'
                         if len(videos) > 1 else "")
             n = 0
             itens = []
@@ -254,7 +252,7 @@ def gerar_etapas(con, info, etapas):
 </section>"""
 
         proxima = (f'etapa-{etapas[i + 1]["slug"]}.html', f'Próxima: {etapas[i + 1]["titulo"]} →') \
-            if i + 1 < total else ("avaliacao.html", "Ir para a avaliação final 🏆")
+            if i + 1 < total else ("avaliacao.html", "Ir para a avaliação final")
         anterior = f'<a class="btn btn-sec" href="etapa-{etapas[i - 1]["slug"]}.html">← Anterior</a>' if i else \
             '<a class="btn btn-sec" href="index.html">← Início</a>'
 
@@ -262,16 +260,16 @@ def gerar_etapas(con, info, etapas):
 <div class="etapa-pagina" data-etapa="{et['id']}" data-ordem="{et['ordem']}" data-total="{total}">
   <div class="trilha">{''.join(f'<span class="ponto" data-etapa="{x["id"]}" title="{e(x["titulo"])}">{x["ordem"]}</span>' for x in etapas)}</div>
   <p class="sobretitulo">Etapa {et['ordem']} de {total}</p>
-  <h1>{et['icone']} {e(et['titulo'])}</h1>
+  <h1>{e(et['titulo'])}</h1>
   {pocoto(e(et['fala_pocoto']))}
   <div class="aviso-bloqueio" id="aviso-bloqueio" hidden>
-    🔒 Você ainda não concluiu a etapa anterior. Pode dar uma olhada, mas o ideal é seguir a ordem! 😉
+    Você ainda não concluiu a etapa anterior. Pode dar uma olhada, mas o ideal é seguir a ordem.
   </div>
   <article class="conteudo">{et['conteudo_html']}</article>
   {bloco_midias}
   {checagem}
   <div class="concluir-box">
-    <button class="btn btn-grande" id="btn-concluir" {'disabled' if perg else ''}>✅ Concluir etapa</button>
+    <button class="btn btn-grande" id="btn-concluir" {'disabled' if perg else ''}>Concluir etapa</button>
     <p class="pequeno" id="concluir-dica">{'Responda a checagem acima para liberar.' if perg else ''}</p>
   </div>
   <nav class="nav-etapas">{anterior}<a class="btn" id="btn-proxima" href="{proxima[0]}">{e(proxima[1])}</a></nav>
@@ -285,29 +283,31 @@ def gerar_mensagens(con, info):
         if m["categoria"] not in cats:
             cats.append(m["categoria"])
         cards.append(f"""
-<div class="msg-card" data-cat="{e(m['categoria'])}">
+<div class="msg-card" data-cat="{e(m['categoria'])}" data-busca="{e((m['titulo'] + ' ' + m['quando'] + ' ' + m['texto']).lower())}">
   <div class="msg-topo">
-    <span class="msg-icone">{m['icone']}</span>
     <div><h3>{e(m['titulo'])}</h3><small>{e(m['quando'])}</small></div>
     <span class="msg-cat">{e(m['categoria'])}</span>
   </div>
   <div class="msg-preview">{whatsapp_para_html(m['texto'])}</div>
   <textarea class="msg-raw" hidden>{e(m['texto'])}</textarea>
-  <button class="btn btn-copiar">📋 Copiar mensagem</button>
+  <button class="btn btn-copiar">Copiar mensagem</button>
 </div>""")
     filtros = '<button class="filtro ativo" data-cat="">Todas</button>' + "".join(
         f'<button class="filtro" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
     conteudo = f"""
 <p class="sobretitulo">Copia e cola</p>
-<h1>💬 Mensagens prontas</h1>
-{pocoto(pose='acenando', fala='Preenche os nomes aqui embaixo que eu coloco nas mensagens pra você! Depois é só trocar o que estiver em <mark class="campo">[colchetes]</mark> e copiar. ✨')}
+<h1>Mensagens prontas</h1>
+<p class="lead">Mensagens oficiais para o atendimento ao cliente pelo WhatsApp. Os emojis e o <strong>negrito</strong> já estão prontos – é só copiar e colar.</p>
+{pocoto(pose='acenando', fala='Preenche os nomes aqui embaixo que eu coloco nas mensagens pra você! Depois é só trocar o que estiver em <mark class="campo">[colchetes]</mark> e copiar.')}
 <div class="msg-campos">
   <label>Nome do hóspede <input type="text" id="var-nome" placeholder="ex.: Maria"></label>
   <label>Seu nome <input type="text" id="var-atendente" placeholder="ex.: Ana"></label>
 </div>
+<div class="msg-busca"><input type="search" id="busca-msg" placeholder="Buscar mensagem (ex.: pet, estorno, café, desconto...)"><span id="msg-total"></span></div>
 <div class="filtros">{filtros}</div>
 <div class="msgs-grid">{''.join(cards)}</div>
-<div class="toast" id="toast">✅ Mensagem copiada! Agora é só colar no WhatsApp.</div>
+<p class="centro pequeno" id="msg-nada" hidden>Nenhuma mensagem encontrada.</p>
+<div class="toast" id="toast">Mensagem copiada! Agora é só colar no WhatsApp.</div>
 """
     pagina("mensagens.html", f"Mensagens prontas – {info['nome']}", conteudo, "mensagens.html", info, "pg-mensagens")
 
@@ -317,13 +317,13 @@ def gerar_avaliacao(con, info, etapas):
     conteudo = f"""
 <div class="avaliacao" data-total-etapas="{len(etapas)}">
   <p class="sobretitulo">Etapa final</p>
-  <h1>🏆 Avaliação final</h1>
+  <h1>Avaliação final</h1>
   <div id="av-bloqueada" hidden>
-    {pocoto(pose='pensando', fala='Calma, apressadinho(a)! 😄 Termine todas as etapas primeiro e depois volta aqui pra prova final!')}
+    {pocoto(pose='pensando', fala='Calma, apressadinho(a)! Termine todas as etapas primeiro e depois volta aqui pra prova final!')}
     <p class="centro"><a class="btn" href="index.html">Ver minhas etapas</a></p>
   </div>
   <div id="av-intro" hidden>
-    {pocoto(pose='acenando', fala='Chegou a hora! São <strong>10 questões</strong> sobre tudo o que você aprendeu. Acertando <strong>7 ou mais</strong>, você está aprovado(a)! Boa sorte! 🍀')}
+    {pocoto(pose='acenando', fala='Chegou a hora! São <strong>10 questões</strong> sobre tudo o que você aprendeu. Acertando <strong>7 ou mais</strong>, você está aprovado(a). Boa sorte!')}
     <p class="centro"><button class="btn btn-grande" id="av-comecar">Começar avaliação</button></p>
   </div>
   <div id="av-quiz" hidden>
