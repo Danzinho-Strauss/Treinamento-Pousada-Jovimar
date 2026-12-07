@@ -220,7 +220,7 @@ input[type=text]:focus { outline: none; border-color: var(--verde); }
 
 /* ---------------- mensagens ---------------- */
 .msg-campos { display: flex; gap: 14px; flex-wrap: wrap; background: #fff; padding: 16px 20px; border-radius: var(--raio); box-shadow: var(--sombra); }
-.msg-campos label { flex: 1; min-width: 200px; font-weight: 800; display: flex; flex-direction: column; gap: 6px; }
+.msg-campos label { flex: 1; min-width: 180px; font-weight: 800; display: flex; flex-direction: column; gap: 6px; }
 .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0; }
 .filtro { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--verde); background: #fff; color: var(--verde); padding: 6px 16px; border-radius: 999px; }
 .filtro.ativo { background: var(--verde); color: #fff; }
@@ -343,3 +343,18 @@ html.sem-login body > header, html.sem-login body > main, html.sem-login body > 
 .login-form[hidden] { display: none; }
 
 .contato { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 22px 0 6px; }
+
+/* mensagens: filtros e destaque */
+[hidden] { display: none !important; }
+.msg-campos select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid #cfe2d3; background: #fff; }
+.filtro-n { display: inline-block; min-width: 1.6em; padding: 0 6px; margin-left: 4px; border-radius: 999px; background: var(--verde-claro); color: var(--verde-esc); font-size: .8em; }
+.filtro.ativo .filtro-n { background: rgba(255,255,255,.25); color: #fff; }
+.msg-card.msg-principal { grid-column: 1 / -1; border: 3px solid var(--verde-limao); }
+.msg-card.msg-principal h3::after { content: "Principal"; margin-left: 8px; font-size: .7rem; background: var(--verde-limao); color: #fff; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+@media (max-width: 700px) {
+  .filtros { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin: 14px -4px; -webkit-overflow-scrolling: touch; }
+  .filtro { white-space: nowrap; flex: 0 0 auto; }
+}
+.msgs-grid { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+.msg-card { min-width: 0; }
+.msg-preview { overflow-wrap: anywhere; }

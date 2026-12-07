@@ -198,26 +198,40 @@
     if (!$(".msgs-grid")) return;
     const inNome = $("#var-nome");
     const inAt = $("#var-atendente");
+    const inSaud = $("#var-saudacao");
     inAt.value = localStorage.getItem(CHAVE + "_atendente") || primeiroNome();
 
+    // Bom dia (5h–11h59), Boa tarde (12h–17h59), Boa noite (18h–4h59)
+    const saudacaoAgora = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite"; };
+    const DESPEDIDA = { "Bom dia": "um ótimo dia", "Boa tarde": "uma ótima tarde", "Boa noite": "uma ótima noite" };
+
+    function valores() {
+      const saud = inSaud.value || saudacaoAgora();
+      return { nome: inNome.value.trim(), atendente: inAt.value.trim(), saudacao: saud, despedida: DESPEDIDA[saud] };
+    }
     function aplicar() {
-      const vals = { nome: inNome.value.trim(), atendente: inAt.value.trim() };
+      const vals = valores();
       localStorage.setItem(CHAVE + "_atendente", vals.atendente);
       $$(".var").forEach((s) => {
         const v = vals[s.dataset.var];
         s.textContent = v || "{" + s.dataset.var + "}";
         s.classList.toggle("preenchida", !!v);
       });
+      inSaud.options[0].textContent = "Automática (" + saudacaoAgora().toLowerCase() + ")";
     }
-    inNome.addEventListener("input", aplicar);
-    inAt.addEventListener("input", aplicar);
+    [inNome, inAt].forEach((i) => i.addEventListener("input", aplicar));
+    inSaud.addEventListener("change", aplicar);
+    setInterval(aplicar, 60000); // virou o horário com a página aberta
     aplicar();
 
     $$(".btn-copiar").forEach((b) => b.addEventListener("click", async () => {
       const card = b.closest(".msg-card");
+      const vals = valores();
       let texto = $(".msg-raw", card).value;
-      texto = texto.split("{nome}").join(inNome.value.trim() || "[nome do hóspede]");
-      texto = texto.split("{atendente}").join(inAt.value.trim() || "[seu nome]");
+      texto = texto.split("{nome}").join(vals.nome || "[nome do hóspede]");
+      texto = texto.split("{atendente}").join(vals.atendente || "[seu nome]");
+      texto = texto.split("{saudacao}").join(vals.saudacao);
+      texto = texto.split("{despedida}").join(vals.despedida);
       try { await navigator.clipboard.writeText(texto); }
       catch (_) {
         const t = document.createElement("textarea");
@@ -227,6 +241,21 @@
       const toast = $("#toast"); toast.classList.add("show");
       setTimeout(() => { b.textContent = "Copiar mensagem"; b.classList.remove("copiado"); toast.classList.remove("show"); }, 2000);
     }));
+
+    // mensagens longas: mostrar o início e um botão "ver completa"
+    // (antes de filtrar: cartões escondidos não têm altura)
+    $$(".msg-preview").forEach((pv) => {
+      if (pv.scrollHeight > 300) {
+        pv.classList.add("recolhida");
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "link ver-mais"; b.textContent = "Ver mensagem completa";
+        b.addEventListener("click", () => {
+          const rec = pv.classList.toggle("recolhida");
+          b.textContent = rec ? "Ver mensagem completa" : "Recolher";
+        });
+        pv.after(b);
+      }
+    });
 
     let cat = "";
     const busca = $("#busca-msg");
@@ -242,6 +271,10 @@
       $("#msg-total").textContent = n + (n === 1 ? " mensagem" : " mensagens");
       $("#msg-nada").hidden = n > 0;
     }
+    $$(".filtro").forEach((f) => {
+      const n = f.dataset.cat ? $$(`.msg-card[data-cat="${f.dataset.cat}"]`).length : $$(".msg-card").length;
+      f.insertAdjacentHTML("beforeend", ` <span class="filtro-n">${n}</span>`);
+    });
     $$(".filtro").forEach((f) => f.addEventListener("click", () => {
       cat = f.dataset.cat;
       $$(".filtro").forEach((x) => x.classList.toggle("ativo", x === f));
@@ -249,20 +282,6 @@
     }));
     busca.addEventListener("input", filtrar);
     filtrar();
-
-    // mensagens longas: mostrar o início e um botão "ver completa"
-    $$(".msg-preview").forEach((pv) => {
-      if (pv.scrollHeight > 300) {
-        pv.classList.add("recolhida");
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "link ver-mais"; b.textContent = "Ver mensagem completa";
-        b.addEventListener("click", () => {
-          const rec = pv.classList.toggle("recolhida");
-          b.textContent = rec ? "Ver mensagem completa" : "Recolher";
-        });
-        pv.after(b);
-      }
-    });
   }
 
   /* ---------------- avaliação final ---------------- */

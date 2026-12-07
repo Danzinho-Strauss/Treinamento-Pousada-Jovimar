@@ -153,8 +153,8 @@ def whatsapp_para_html(texto: str) -> str:
     t = e(texto)
     t = re.sub(r"\*(.+?)\*", r"<strong>\1</strong>", t)
     t = re.sub(r"\[(.+?)\]", r'<mark class="campo">[\1]</mark>', t)
-    t = t.replace("{nome}", '<span class="var" data-var="nome">{nome}</span>')
-    t = t.replace("{atendente}", '<span class="var" data-var="atendente">{atendente}</span>')
+    for v in ("nome", "atendente", "saudacao", "despedida"):
+        t = t.replace("{" + v + "}", f'<span class="var" data-var="{v}">{{{v}}}</span>')
     return t
 
 
@@ -287,7 +287,7 @@ def gerar_mensagens(con, info):
         if m["categoria"] not in cats:
             cats.append(m["categoria"])
         cards.append(f"""
-<div class="msg-card" data-cat="{e(m['categoria'])}" data-busca="{e((m['titulo'] + ' ' + m['quando'] + ' ' + m['texto']).lower())}">
+<div class="msg-card{' msg-principal' if m['ordem'] == 1 else ''}" data-cat="{e(m['categoria'])}" data-busca="{e((m['titulo'] + ' ' + m['quando'] + ' ' + m['texto']).lower())}">
   <div class="msg-topo">
     <div><h3>{e(m['titulo'])}</h3><small>{e(m['quando'])}</small></div>
     <span class="msg-cat">{e(m['categoria'])}</span>
@@ -302,10 +302,16 @@ def gerar_mensagens(con, info):
 <p class="sobretitulo">Copia e cola</p>
 <h1>Mensagens prontas</h1>
 <p class="lead">Mensagens oficiais para o atendimento ao cliente pelo WhatsApp. Os emojis e o <strong>negrito</strong> já estão prontos – é só copiar e colar.</p>
-{pocoto(pose='acenando', fala='Preenche os nomes aqui embaixo que eu coloco nas mensagens pra você! Depois é só trocar o que estiver em <mark class="campo">[colchetes]</mark> e copiar.')}
+{pocoto(pose='acenando', fala='Preenche os nomes aqui embaixo que eu coloco nas mensagens pra você! O bom dia, boa tarde ou boa noite eu ajusto sozinho pelo horário. Depois é só trocar o que estiver em <mark class="campo">[colchetes]</mark> e copiar.')}
 <div class="msg-campos">
   <label>Nome do hóspede <input type="text" id="var-nome" placeholder="ex.: Maria"></label>
   <label>Seu nome <input type="text" id="var-atendente" placeholder="ex.: Ana"></label>
+  <label>Saudação <select id="var-saudacao">
+    <option value="">Automática</option>
+    <option value="Bom dia">Bom dia</option>
+    <option value="Boa tarde">Boa tarde</option>
+    <option value="Boa noite">Boa noite</option>
+  </select></label>
 </div>
 <div class="msg-busca"><input type="search" id="busca-msg" placeholder="Buscar mensagem (ex.: pet, estorno, café, desconto...)"><span id="msg-total"></span></div>
 <div class="filtros">{filtros}</div>
