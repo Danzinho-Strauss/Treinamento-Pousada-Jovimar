@@ -50,7 +50,7 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
 <div class="grid-icones">
   <div class="mini-card"><strong>Piscinas</strong><small>adulto e infantil</small></div>
   <div class="mini-card"><strong>Café da manhã</strong><small>incluso na diária, das 7h às 9h</small></div>
-  <div class="mini-card"><strong>Restaurante</strong><small>comida caseira mineira, pizzas, porções e lanches</small></div>
+  <div class="mini-card"><strong>Restaurante</strong><small>self-service R$ 52,00, pizzas, lanches, porções e bebidas</small></div>
   <div class="mini-card"><strong>Parquinho</strong><small>diversão para as crianças</small></div>
   <div class="mini-card"><strong>Estacionamento</strong><small>dentro da pousada</small></div>
   <div class="mini-card"><strong>Internet grátis</strong><small>em toda a pousada</small></div>
@@ -177,7 +177,7 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
   <li>Informe o horário do <strong>café da manhã (das 7h às 9h)</strong>, a senha do <strong>Wi-Fi</strong> e o número do <strong>WhatsApp</strong> da pousada: <strong>(12) 99140-6609</strong>.</li>
   <li>Mostre no <strong>mapa da pousada</strong> (em frente à recepção) onde fica o <strong>bloco do apartamento</strong>.</li>
   <li>Avise que, ao entrar no quarto, é preciso <strong>colocar a chave no interruptor</strong> para ligar a energia.</li>
-  <li>Apresente o nosso <strong>restaurante</strong>: almoço, lanches, <strong>pizzas e drinks</strong>. (Só indicamos restaurantes de fora no <strong>domingo à noite</strong>, quando o nosso não funciona.)</li>
+  <li>Apresente o nosso <strong>restaurante</strong>: self-service, <strong>pizzas, lanches, porções e bebidas</strong>. (Só indicamos restaurantes de fora no <strong>domingo à noite</strong>, quando o nosso não funciona.)</li>
   <li><strong>Entregue a chave</strong> e diga que, para qualquer dúvida, <strong>a equipe está à disposição</strong>.</li>
 </ol>
 
@@ -252,7 +252,7 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
 <p>O crédito é <strong>em valor</strong>, e não em número de diárias (o tarifário muda por temporada e feriados).</p>
 
 <h3>Restaurante</h3>
-<p>Comida caseira, <strong>tipicamente mineira</strong>, em self-service ou pratos executivos – além de pizzas, porções e lanches. <strong>Não abrimos para o jantar aos domingos.</strong> No meio da semana, as refeições não entram no pacote: o hóspede acerta direto no restaurante.</p>
+<p>Comida caseira, <strong>tipicamente mineira</strong>. O <strong>self-service custa R$ 52,00</strong> por adulto, e também temos <strong>pizzas, lanches, porções e bebidas</strong>. <strong>Não abrimos para o jantar aos domingos.</strong> No meio da semana, as refeições não entram no pacote: o hóspede acerta direto no restaurante.</p>
 
 <div class="dica"><strong>Na área da piscina</strong> é proibido consumir bebidas que não tenham sido compradas na pousada.</div>'),
 
@@ -712,14 +712,14 @@ Almoço: das *12h às 14h*
 Jantar: das *19h às 21h30*
 
 *Valores:*
-Adulto: *R$ 48,00*
+Adulto: *R$ 52,00*
 Crianças de 0 a 4 anos: *R$ 10,00*
 Crianças de 5 a 9 anos: *R$ 20,00*
 A partir de 10 anos: valor de adulto
 
 Obs.: *não abrimos para o jantar aos domingos*.
 
-Se preferir, também temos *pizzas, porções e lanches* – os valores estão no nosso cardápio.
+Também temos *pizzas, lanches, porções e bebidas* – os valores estão no nosso cardápio.
 
 Att., Equipe Jovimar'),
 
@@ -829,11 +829,11 @@ O valor do Day Use é de *R$ 50,00 por pessoa*, das *7h às 17h*.
 
 🍽️ *Almoço (self-service)*
 - Horário: 11h30 às 14h
-- Valor: R$ 50,00 por pessoa
+- Valor: R$ 52,00 por pessoa
 
 🌙 *Jantar (self-service)*
 - Horário: 18h30 às 21h
-- Valor: R$ 50,00 por pessoa
+- Valor: R$ 52,00 por pessoa
 
 Obs.: café da manhã, almoço e jantar são *cobrados à parte*.
 
