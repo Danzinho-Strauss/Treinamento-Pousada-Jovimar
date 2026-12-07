@@ -197,13 +197,24 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
 
 <h3>Atendimento pelo WhatsApp</h3>
 <ol class="passos">
-  <li><strong>Apresente-se</strong> pelo nome e diga que é da Pousada Jovimar.</li>
+  <li><strong>Comece com a Saudação inicial</strong>: apresente-se pelo nome e diga que é da Pousada Jovimar.</li>
   <li>Para fazer o orçamento, colete: <strong>nome completo, datas de entrada e saída, número de pessoas (e idade das crianças), pets e refeições</strong>.</li>
   <li>Logo depois da primeira mensagem, avise que a nossa plataforma <strong>não recebe mensagens editadas</strong>.</li>
   <li>Ao enviar o orçamento, lembre que o link <strong>vale por até 2 horas</strong> (tarifas dinâmicas) e que <strong>orçamento não é reserva</strong>: a reserva só é confirmada com o pagamento.</li>
   <li>Se o cliente disser que vai pensar, encerre com cordialidade e deixe a porta aberta.</li>
-  <li>Use sempre as <a href="mensagens.html"><strong>mensagens prontas</strong></a> – elas garantem o padrão da casa.</li>
+  <li><strong>Finalize com o Encerramento</strong> padrão: “Sinta-se bem, sinta-se em paz.”</li>
 </ol>
+
+<h3>Por que padronizar as mensagens do WhatsApp</h3>
+<p>Várias pessoas atendem o mesmo WhatsApp da pousada, em horários diferentes. Para o hóspede, porém, quem responde é sempre <strong>a Pousada Jovimar</strong>. Por isso usamos as <a href="mensagens.html"><strong>mensagens prontas</strong></a>:</p>
+<ul class="check">
+  <li class="ok"><strong>Mesma voz, qualquer atendente:</strong> o hóspede recebe o mesmo cuidado de manhã, à tarde ou à noite.</li>
+  <li class="ok"><strong>Informação certa:</strong> horários, valores e políticas já foram conferidos. Evita prometer algo errado e gerar reclamação ou prejuízo.</li>
+  <li class="ok"><strong>Imagem profissional:</strong> texto revisado, sem erros de português e com as informações importantes em negrito.</li>
+  <li class="ok"><strong>Agilidade:</strong> copiar e colar é mais rápido do que digitar, e ninguém fica esperando.</li>
+  <li class="ok"><strong>Continuidade:</strong> se outro colega assumir a conversa, ele segue no mesmo padrão, sem contradizer o que já foi dito.</li>
+</ul>
+<p>Pode personalizar com o nome do hóspede e os dados em [colchetes], mas <strong>não mude valores, prazos ou políticas</strong> por conta própria. Se nenhuma mensagem pronta servir, peça orientação à gestão antes de responder.</p>
 
 <h3>Quando o hóspede está insatisfeito</h3>
 <ol class="passos">
@@ -991,9 +1002,12 @@ INSERT INTO perguntas (etapa_id, ordem, pergunta, opcao_a, opcao_b, opcao_c, opc
  'Imprimir a ficha que já está no sistema', 'Pedir que preencha a ficha manual – uma por quarto',
  'Não precisa de ficha', 'Uma ficha para cada hóspede', 'b',
  'Na primeira vez, o hóspede preenche a ficha manual (uma por quarto) e o cadastro é feito depois.'),
-(5, 1, 'Você enviou o orçamento pelo WhatsApp. Por quanto tempo o link é válido?',
- 'Até 2 horas', 'Até 24 horas', 'Uma semana', 'Não tem validade', 'a',
- 'O link vale por até 2 horas, porque as nossas tarifas são dinâmicas.'),
+(5, 1, 'Por que usamos as mensagens prontas no WhatsApp da pousada?',
+ 'Só para economizar tempo do atendente',
+ 'Para que o hóspede receba sempre informações corretas, no mesmo padrão, não importa quem esteja atendendo',
+ 'Porque é proibido escrever qualquer coisa diferente, nem o nome do hóspede',
+ 'Para não precisar ler as mensagens do cliente', 'b',
+ 'As mensagens prontas garantem a mesma voz, informações conferidas e uma imagem profissional – seja quem for o atendente. O nome do hóspede e os [campos] podem e devem ser personalizados.'),
 (6, 1, 'O hóspede cancela a reserva 20 dias antes do check-in. O que acontece?',
  'Não há estorno', 'Estorno de 50%', 'Estorno de 100% ou crédito de 100% para usar em até 12 meses', 'Só crédito de 50%', 'c',
  'Com mais de 14 dias de antecedência, há estorno de 100% ou crédito de 100% em até 12 meses.'),
