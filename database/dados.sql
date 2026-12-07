@@ -262,7 +262,9 @@ INSERT INTO etapas (id, ordem, slug, titulo, resumo, fala_pocoto, conteudo_html)
  'Cadastro web, check-in e check-out, contas e apartamentos.',
  'Agora a parte do dia a dia: cadastro, check-in, check-out e contas. Bora!',
  '<p class="lead">Aqui estão as rotinas do hóspede <strong>dentro da pousada</strong>: do <strong>cadastro</strong> antes da chegada até o <strong>check-out</strong>.</p>
-<div class="dica"><strong>Web check-in:</strong> enviamos ao hóspede um <strong>link para preencher o cadastro</strong> antes de chegar (em nome do responsável pela reserva – é obrigatório). Depois, é só <strong>importar o cadastro web</strong> para o apartamento e o check-in fica muito mais rápido.</div>'),
+<div class="dica"><strong>Web check-in:</strong> enviamos ao hóspede um <strong>link para preencher o cadastro</strong> antes de chegar (em nome do responsável pela reserva – é obrigatório). Depois, é só <strong>importar o cadastro web</strong> para o apartamento e o check-in fica muito mais rápido.</div>
+<div class="dica"><strong>PEND (pendência):</strong> quando acontece algum <strong>problema ou erro em uma reserva</strong>, ela é colocada em <strong>pendência</strong>. Depois, o <strong>setor responsável</strong> analisa e resolve.</div>
+<div class="dica"><strong>Conta especial:</strong> normalmente usada no <strong>fechamento de caixa</strong>.</div>'),
 
 (9, 9, 'foco-reservas-online', 'Foco – Reservas online e tarifário',
  'Reservas pelo Foco e alteração de tarifas.',
@@ -306,8 +308,8 @@ INSERT INTO midias (etapa_id, ordem, tipo, titulo, descricao, arquivo, duracao, 
 (8, 1, 'video', 'Enviar link para cadastro do hóspede', 'O hóspede preenche o próprio cadastro antes de chegar.', 'videos/enviar-link-cadastro.mp4', 44, NULL),
 (8, 2, 'video', 'Importar o cadastro web para o apartamento', 'Como trazer o cadastro preenchido pelo hóspede para a hospedagem.', 'videos/importar-cadastro-web.mp4', 26, NULL),
 (8, 3, 'video', 'Check-in e check-out', 'O passo a passo de entrada e saída no sistema.', 'videos/check-in-check-out.mp4', 79, NULL),
-(8, 4, 'video', 'Conta especial', NULL, 'videos/conta-especial.mp4', 59, NULL),
-(8, 5, 'video', 'PEND', NULL, 'videos/pend.mp4', 73, NULL),
+(8, 4, 'video', 'Conta especial', 'Usada normalmente no fechamento de caixa.', 'videos/conta-especial.mp4', 59, NULL),
+(8, 5, 'video', 'PEND – reserva em pendência', 'Quando há algum problema na reserva, ela é colocada em pendência para o setor responsável analisar e resolver.', 'videos/pend.mp4', 73, NULL),
 (8, 6, 'video', 'Interditar UH (apartamento)', 'Como bloquear um apartamento no mapa.', 'videos/interditar-uh.mp4', 60, NULL),
 
 (9, 1, 'video', 'Reserva manual no Foco', 'Como lançar uma reserva manualmente no Foco.', 'videos/foco-reserva-manual.mp4', 169, NULL),
@@ -518,14 +520,14 @@ Ficamos felizes que tenha pensado na *Pousada Jovimar* para a sua estadia em Apa
 
 Infelizmente, *não temos apartamentos disponíveis* para a data solicitada. Existe outra data em que podemos receber você? Se sim, informe a nova data que faremos uma nova pesquisa com o maior prazer. 🤠🙏🏼
 
-Como alternativa, indicamos nossa parceira *Pousada Ribeirinha*: (12) 99786-1360.'),
+Como alternativa, indicamos nossa parceira *Pousada Ribeirinha*: [telefone].'),
 
 (18, 'Orçamento e reserva', 'Indicações de pousadas', 'Quando estamos lotados e o cliente pede indicação.',
 'Seguem algumas pousadas que indicamos:
 
 • *Pousada G&F:* (12) 99736-2995
 • *Pousada Malbek:* (12) 98892-5665
-• *Pousada Ribeirinha:* (12) 99668-4221
+• *Pousada Ribeirinha:* [telefone]
 • *Pousada Barbosa:* (12) 99190-2484 / (12) 3108-2007'),
 
 (19, 'Orçamento e reserva', 'Cliente vai pensar', 'Encerramento quando a pessoa diz que vai pensar. Ajuste a saudação ao horário e ao dia.',
@@ -758,7 +760,7 @@ Isso depende da demanda e do fluxo de hóspedes do dia. Se o apartamento estiver
 Isso depende da demanda e do fluxo de hóspedes do dia. Se o apartamento estiver disponível, você pode prolongar um pouco mais a sua estadia *sem custo adicional*. Pedimos apenas que *confirme com a recepção* durante a sua visita. Estamos sempre à disposição para tornar a sua hospedagem a mais confortável possível!'),
 
 (45, 'Informações da pousada', 'Distância até o Santuário', 'Quando perguntam se é longe do Santuário.',
-'Ficamos a apenas *3 km do Santuário Nacional* — cerca de *5 minutos de carro*. É bem pertinho!
+'Ficamos a apenas *3,5 km do Santuário Nacional* — cerca de *5 minutos de carro*. É bem pertinho!
 
 E tem mais: o *ticket do estacionamento do Santuário vale por 24 horas*. Você pode entrar e sair quantas vezes quiser no mesmo dia pagando *uma única vez*. Economia e praticidade!
 
@@ -896,7 +898,7 @@ Qualquer dúvida, estamos à disposição.'),
 
 Sentimos muito que não possa vir na data solicitada.
 
-Sobre o estorno: a nossa adquirente tem um prazo de *2 a 5 dias úteis* para emitir o *comprovante de cancelamento* da compra. Após a emissão, o valor retorna como *crédito na fatura do cartão*, conforme a data de fechamento.
+Sobre o estorno: a nossa adquirente tem um prazo de *até 5 dias úteis* para emitir o *comprovante de cancelamento* da compra. Após a emissão, o valor retorna como *crédito na fatura do cartão*, conforme a data de fechamento.
 
 Assim que recebermos o comprovante, encaminharemos ao(à) senhor(a). Depois de recebê-lo, recomendamos entrar em contato com a *administradora do cartão* para confirmar quando o crédito estará disponível.
 
@@ -909,7 +911,7 @@ Desejamos um ótimo dia!'),
 
 Sentimos muito que não possa vir na data solicitada.
 
-Sobre a devolução via *PIX*: a nossa adquirente tem um prazo de *2 a 5 dias úteis* para nos disponibilizar o *comprovante da transferência*.
+Sobre a devolução via *PIX*: a nossa adquirente tem um prazo de *até 5 dias úteis* para nos disponibilizar o *comprovante da transferência*.
 
 Assim que recebermos o comprovante, encaminharemos ao(à) senhor(a) para confirmação da devolução.
 
@@ -920,7 +922,7 @@ Agradecemos a compreensão e seguimos à disposição!
 Desejamos um ótimo dia!'),
 
 (59, 'Cancelamento e estorno', 'Pedido de estorno recebido', 'Confirmação de que o estorno foi encaminhado.',
-'Acabei de verificar e já estou encaminhando o *pedido de estorno* ao setor financeiro. Pedimos um prazo de *até 2 dias úteis* para a conclusão.
+'Acabei de verificar e já estou encaminhando o *pedido de estorno* ao setor financeiro. Pedimos um prazo de *até 5 dias úteis* para a conclusão.
 
 Agradecemos por ter escolhido a Pousada Jovimar.'),
 
@@ -1045,10 +1047,10 @@ INSERT INTO perguntas (etapa_id, ordem, pergunta, opcao_a, opcao_b, opcao_c, opc
  'Para cancelar reservas', 'Para dar entrada em hóspedes sem reserva, direto no balcão',
  'Para alterar o tarifário', 'Para fechar o caixa', 'b',
  'O walk-in é usado para efetuar entradas de hóspedes sem reserva, diretamente no balcão.'),
-(8, 1, 'Como deixar o check-in mais rápido antes de o hóspede chegar?',
- 'Enviando o link para ele preencher o cadastro web', 'Pedindo para chegar mais cedo',
- 'Pulando a cópia dos documentos', 'Fazendo o check-in sem cadastro', 'a',
- 'Enviamos o link de cadastro (web check-in) e depois importamos o cadastro para o apartamento.'),
+(8, 1, 'Uma reserva apresentou um erro que você não consegue resolver. O que fazer no Techotel?',
+ 'Apagar a reserva', 'Colocar a reserva em pendência (PEND) para o setor responsável analisar',
+ 'Ignorar o problema', 'Fazer uma nova reserva igual', 'b',
+ 'Reservas com problema vão para pendência (PEND), e o setor responsável analisa e resolve.'),
 (9, 1, 'O cliente cadastrou o cartão pelo link do Foco. E agora?',
  'A reserva já está paga automaticamente', 'Ele avisa o atendente, que faz a cobrança manual na plataforma',
  'O cliente precisa vir à pousada pagar', 'Enviamos um boleto', 'b',
