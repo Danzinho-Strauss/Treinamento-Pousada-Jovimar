@@ -28,6 +28,12 @@ jobs:
           python-version: "3.12"
       - name: Gerar site a partir do banco SQL
         run: python build.py
+      - name: Montar a versão offline (.zip para o servidor da empresa)
+        run: |
+          mkdir -p /tmp/pacote
+          cp -r site /tmp/pacote/Treinamento-Jovimar-offline
+          (cd /tmp/pacote && zip -qr -9 Treinamento-Jovimar-offline.zip Treinamento-Jovimar-offline)
+          mv /tmp/pacote/Treinamento-Jovimar-offline.zip site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
