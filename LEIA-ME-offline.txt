@@ -1,0 +1,25 @@
+TREINAMENTO DA RECEPÇÃO – POUSADA JOVIMAR (versão offline)
+==========================================================
+
+Esta pasta é o site completo. Funciona sem internet.
+
+COMO COLOCAR NO SERVIDOR DA EMPRESA
+1. Copie TODA esta pasta para o servidor (sem separar os arquivos).
+2. Publique a pasta no servidor web da empresa (IIS, Apache, Nginx, XAMPP...)
+   como um site comum. A página inicial é o arquivo index.html.
+3. Acesse pelo navegador dos computadores da recepção, por exemplo:
+   http://IP-DO-SERVIDOR/treinamento/
+   Não precisa de banco de dados, PHP nem Python.
+
+TESTE RÁPIDO (sem servidor)
+- Dê dois cliques em index.html para abrir no navegador deste computador.
+
+IMPORTANTE
+- O cadastro (usuário e senha) e o progresso ficam salvos no NAVEGADOR de cada
+  computador. Se a pessoa trocar de computador ou de navegador, precisa criar o
+  cadastro de novo. Se você mudar o endereço do site no servidor, os cadastros
+  antigos deixam de aparecer.
+- Os botões de WhatsApp, Instagram, mapa e "Materiais no Drive" continuam
+  abrindo os links da internet. Todo o resto (textos, vídeos, fotos, fontes,
+  mensagens e avaliação) está dentro desta pasta.
+- Para atualizar: baixe a versão nova e substitua a pasta inteira.

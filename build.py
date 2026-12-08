@@ -356,6 +356,7 @@ def main():
     SAIDA.mkdir()
     shutil.copytree(STATIC, SAIDA / "static")
     (SAIDA / ".nojekyll").write_text("")
+    shutil.copy(RAIZ / "LEIA-ME-offline.txt", SAIDA / "LEIA-ME.txt")  # instruções da versão offline
 
     con = criar_banco()
     info = {r["chave"]: r["valor"] for r in con.execute("SELECT * FROM info")}
